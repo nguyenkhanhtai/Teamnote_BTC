@@ -1,0 +1,44 @@
+\Algorithm{Reroot DP}
+{Template reroot trên cây: DFS hai lượt, chuyển trạng thái bằng prefix/suffix}
+{$\mathcal{O}(n)$ cho lượt DFS}
+{compactcpp}{source/cpp/dp/reroot_dp.cpp}
+
+\Algorithm{Divide-and-Conquer DP và bất đẳng thức tứ giác}
+{Dùng tính đơn điệu của điểm chia tối ưu; điều kiện Monge ở phần lý thuyết.}
+{$\mathcal{O}(k n \log n)$ với DnC / $\mathcal{O}(n^2)$ với Knuth}
+{compactcpp}{source/cpp/dp/dnc_dp.cpp}
+
+\Algorithm{Tối ưu DP 1D/1D}
+{Tối ưu $dp[i] = \min_{j < i} (dp[j] + cost(j, i))$ thỏa bất đẳng thức tứ giác bằng deque các khoảng tối ưu}
+{$\mathcal{O}(n \log n)$}
+{compactcpp}{source/cpp/dp/one_d_one_d_dp.cpp}
+
+\Algorithm{Alien DP}
+{WQS Binary Search trên hệ số phạt; điều kiện và cách khôi phục số nhóm ở phần lý thuyết.}
+{$\mathcal{O}(n \log (\text{max\_val}))$}
+{compactcpp}{source/cpp/dp/alien_dp.cpp}
+
+\Algorithm{Convex Hull Trick}
+{Tối ưu DP với hàm tuyến tính $y = mx + c$}
+{$\mathcal{O}(n \log n)$ hoặc $\mathcal{O}(n)$ khi hệ số góc đơn điệu}
+{compactcpp}{source/cpp/dp/convex_hull_trick.cpp}
+
+\Algorithm{Slope Trick}
+{Duy trì hàm lồi tuyến tính từng đoạn liên tục $f(x)$: cộng $|x-a|$, prefix min, dịch miền bằng hai heap}
+{$\mathcal{O}(n \log n)$}
+{compactcpp}{source/cpp/dp/slope_trick.cpp}
+
+\Algorithm{SOS DP \& Subset Convolution}
+{Fast Zeta Transform trên submask/supermask ($O(N\cdot 2^N)$) và Subset Convolution ép $x\&y=0$ ($O(N^2\cdot 2^N)$)}
+{$\mathcal{O}(N\cdot 2^N)$ / $\mathcal{O}(N^2\cdot 2^N)$}
+{compactcpp}{source/cpp/dp/sos_dp.cpp}
+
+\Algorithm{Tối ưu bằng monotonic queue}
+{Deque chỉ số tăng dần, tìm min trong sliding window}
+{$O(1)$ khấu hao mỗi push/pop}
+{compactcpp}{source/cpp/dp/monotonic_queue.cpp}
+
+\Algorithm{Expected Value Trick}
+{Chọn tối ưu $k$ trong $n$ phần tử đã xáo trộn: bước $i$ dùng heuristic dải ngẫu nhiên (có thể bỏ lỡ tối ưu), chỉ xét trạng thái trong $\left[\frac{i \cdot k}{n} - C\sqrt{n}, \frac{i \cdot k}{n} + C\sqrt{n}\right]$.}
+{$\mathcal{O}(n \sqrt{n})$}
+{compactcpp}{source/cpp/dp/expected_value_dp.cpp}

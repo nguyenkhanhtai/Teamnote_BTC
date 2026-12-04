@@ -1,0 +1,64 @@
+\Algorithm{Primitive Geometry}
+{Phép toán 2D cơ bản: điểm, vector, orientation, giao đường thẳng, hình chiếu}
+{$\mathcal{O}(1)$ mỗi thao tác}
+{compactcpp}{source/cpp/geometry/primitive_geometry.cpp}
+
+\Algorithm{Convex Hull}
+{Monotone Chain/Graham Scan: đa giác lồi nhỏ nhất chứa tập điểm}
+{$\mathcal{O}(n \log n)$}
+{compactcpp}{source/cpp/geometry/convex_hull.cpp}
+
+\Algorithm{Rotating Calipers}
+{\textbf{Antipodal pairs}: Cặp đỉnh nằm trên hai đường đỡ song song bao quanh hull. Quét cạnh/cross product trả về cặp chỉ số; có thể dùng tìm đường kính.}
+{$\mathcal{O}(n)$ trên convex hull không có ba đỉnh thẳng hàng}
+{compactcpp}{source/cpp/geometry/rotating_calipers.cpp}
+
+\Algorithm{Minkowski Sum}
+{Minkowski sum của hai đa giác lồi. Khoảng cách nhỏ nhất: $\text{dist}(P, Q) = \text{dist}(O, P - Q)$}
+{$\mathcal{O}(|P| + |Q|)$}
+{compactcpp}{source/cpp/geometry/minkowski_sum.cpp}
+
+\Algorithm{Point in Convex Polygon}
+{Kiểm tra điểm trong đa giác lồi bằng binary search góc cực từ $P_0$}
+{$\mathcal{O}(\log n)$}
+{compactcpp}{source/cpp/geometry/point_in_convex.cpp}
+
+\Algorithm{Line Hull Intersection}
+{Tiền xử lý pháp tuyến cạnh; binary search đỉnh cực trị và cạnh bị cắt}
+{$O(n)$ tiền xử lý, $O(\log n)$ truy vấn}
+{compactcpp}{source/cpp/geometry/line_hull_intersection.cpp}
+
+\Algorithm{Polygon Raycast}
+{Raycasting ngang kiểm tra điểm trong đa giác đơn bất kỳ}
+{$O(n)$}
+{compactcpp}{source/cpp/geometry/polygon_raycast.cpp}
+
+\Algorithm{Half-plane Intersection}
+{Giao các nửa mặt phẳng trái bằng deque, cắt trong hình vuông giới hạn do người gọi chọn}
+{$O(n \log n)$}
+{compactcpp}{source/cpp/geometry/halfplane_intersection.cpp}
+
+\Algorithm{Smallest Enclosing Circle}
+{Thuật toán ngẫu nhiên Welzl tìm đường tròn bao nhỏ nhất}
+{$O(n)$ kỳ vọng}
+{compactcpp}{source/cpp/geometry/smallest_enclosing_circle.cpp}
+
+\Algorithm{Circle Tangents}
+{Tìm tối đa bốn tiếp tuyến chung của hai đường tròn}
+{$\mathcal{O}(1)$}
+{compactcpp}{source/cpp/geometry/circle_tangents.cpp}
+
+\Algorithm{AREA}
+{Diện tích hợp các hình chữ nhật bằng sweep line và segment tree}
+{$\mathcal{O}(n \log n)$}
+{compactcpp}{source/cpp/geometry/area_union_rectangles.cpp}
+
+\Algorithm{Manhattan MST}
+{Manhattan MST bằng quét tám miền góc}
+{$\mathcal{O}(n \log n)$}
+{compactcpp}{source/cpp/geometry/manhattan_mst.cpp}
+
+\Algorithm{Planar Dual Graph}
+{Từ embedding phẳng liên thông với cạnh thẳng sang đồ thị đối ngẫu: tách mặt (kể cả mặt ngoài) và cạnh dual bằng sắp góc các half-edge (dart).}
+{$\mathcal{O}(E \log E)$}
+{compactcpp}{source/cpp/geometry/planar_dual.cpp}

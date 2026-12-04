@@ -1,0 +1,151 @@
+\input{Matroid.tex}
+
+\subsection{Dựng dãy bậc (Havel--Hakimi)}
+Lấy đỉnh có bậc còn lại lớn nhất $d$, nối với $d$ đỉnh có bậc còn lại lớn nhất tiếp theo rồi trừ $1$ ở các đỉnh đó. Loại đỉnh vừa xử lý và lặp; thất bại nếu không đủ đỉnh hoặc xuất hiện bậc âm, thành công khi mọi bậc bằng $0$.
+
+\subsection{Đếm MST}
+ Kruskal theo nhóm cạnh cùng trọng số; co DSU từ các cạnh nhẹ hơn, bỏ cạnh nội bộ. Nhân $\tau(C)$ cho từng thành phần liên thông $C$ của đồ thị co (giữ cạnh song song), rồi mới union nhóm hiện tại. Đồ thị gốc không liên thông: không có MST.
+
+\Algorithm{Minimum Cost Flow}
+{Min-cost $k$-flow: chuyển $k$ đơn vị qua đồ thị có capacity và chi phí}
+{$O(nm + A m\log n)$, $A$ lần tăng luồng}
+{compactcpp}{source/cpp/graph/min_cost_flow.cpp}
+
+\Algorithm{MinCut - MaxFlow}
+{Dinic: số đường đi/đường đi không chung đỉnh lớn nhất từ source đến sink.
+\begin{itemize}
+    \item \textbf{Tô hai màu lưới}: Chia ô theo $(r + c) \bmod 2 \implies$ đồ thị hai phía. Dùng lát domino, đặt quân không tấn công nhau, bắn tia laser trên lưới.
+    \item \textbf{Tách đỉnh (Vertex Splitting) ($u_{in} \to u_{out}$)}: Giới hạn capacity đỉnh hoặc buộc đi qua đỉnh (capacity $c_u$, chi phí $w_u$).
+    \item \textbf{Max-Weight Closure (Project Selection)}:
+    \begin{itemize}
+        \item Quy tắc: chọn $u$ thì phải chọn $v$ (cạnh có hướng $u \to v$ với $\text{cap} = \infty$).
+        \item Trọng số dương $W_u > 0$: thêm cạnh $S \to u$ với $\text{cap} = W_u$.
+        \item Trọng số âm $W_v < 0$: thêm cạnh $v \to T$ với $\text{cap} = -W_v$.
+        \item $\text{Max Profit} = \sum_{W_u > 0} W_u - \text{MinCut}(S, T)$.
+    \end{itemize}
+    \item \textbf{Phân nhóm với hai lựa chọn}: Gán $i$ vào $S$ (chi phí $A_i$) hoặc $T$ ($B_i$). Nếu $i \in S, j \in T$, phạt $C_{i,j}$. Thêm $S \to i$ ($B_i$), $i \to T$ ($A_i$), $i \to j$ ($C_{i,j}$). Tổng chi phí $=$ min-cut.
+    \item \textbf{Circulation $[L_e, R_e]$}: Dùng \texttt{add\_bounded} + \texttt{max\_flow\_bounded} (bỏ cạnh $T\to S$ nếu chỉ cần circulation).
+\end{itemize}
+}
+{$\mathcal{O}(EV^2)$}
+{compactcpp}{source/cpp/graph/max_flow_dinic.cpp}
+
+\Algorithm{Bipartite Matching}
+{Hopcroft-Karp: maximum matching hai phía; suy ra cover theo mục~\ref{graph:matching-theory}, antichain theo mục~\ref{graph:dag-theory}.
+}
+{$\mathcal{O}(E\sqrt{V})$}
+{compactcpp}{source/cpp/graph/hopcroft_karp.cpp}
+
+\Algorithm{Hungarian Matching}
+{Ghép cặp hoàn hảo chi phí nhỏ nhất trên đồ thị hai phía}
+{$\mathcal{O}(V^3)$}
+{compactcpp}{source/cpp/graph/hungarian.cpp}
+
+\Algorithm{General Matching}
+{Edmonds Blossom: maximum matching trên đồ thị tổng quát.
+\begin{itemize}
+    \item \textbf{Tutte Matrix \& Rabin-Vazirani ($O(V^3)$)}: Với $(u,v)\in E$ ($u<v$), đặt $T_{u, v} = r \in [1, p-1]$, $T_{v, u} = -r \pmod p$. Kích thước $= \frac{1}{2}\text{rank}(T)$ (Gauss mod $p$).
+    \begin{itemize}
+        \item \textit{Khôi phục Rabin-Vazirani}: Tính $A=T^{-1}\pmod p$ (trên cơ sở $2K\times2K$). Cạnh $(u,v)$ thuộc một matching $\iff A_{u,v}\ne0$. Chọn cặp đó, ghép lại rồi cập nhật $A$ trong $O(V^2)$ bằng Schur complement: $A'_{x, y} = A_{x, y} + \frac{A_{x, u}A_{y, v} - A_{x, v}A_{y, u}}{A_{u, v}} \pmod p$. Lặp cho $K$ cặp $\implies$ tổng $O(V^3)$.
+    \end{itemize}
+    \item \textbf{Quy về max $b$-matching} ($\deg(i) \le a_i$): Đỉnh $i \to a_i$ slot ($a_i \leftarrow \min(a_i, \deg(i))$). Cạnh $e=(u,v) \to L_e, R_e$, nối $L_e - R_e$, $L_e - \text{slot}(u)$, $R_e - \text{slot}(v)$. Bỏ $e$: match $L_e-R_e$ ($+1$). Chọn $e$: match $L_e, R_e$ với slot ($+2$, lợi thêm $+1$). Đồ thị phụ $|V'| \le 4M \implies$ Blossom.
+\end{itemize}
+}
+{$\mathcal{O}(V^3)$}
+{compactcpp}{source/cpp/graph/general_matching.cpp}
+
+\Algorithm{Biconnected Component}
+{BCC: khớp, cầu và thành phần song liên thông}
+{$\mathcal{O}(V + E)$}
+{compactcpp}{source/cpp/graph/bcc.cpp}
+
+\Algorithm{Functional Cycle}
+{Floyd Tortoise and Hare: tìm chu trình trong functional graph $f(x)$}
+{$O(\text{dist} + \text{len})$}
+{compactcpp}{source/cpp/graph/functional_cycle.cpp}
+
+\Algorithm{Cycle Detection}
+{Tìm và truy vết ID cạnh của 1 chu trình (có hướng/vô hướng, hỗ trợ cạnh song song \& self-loop)}
+{$O(V + E)$}
+{compactcpp}{source/cpp/graph/cycle_detection.cpp}
+
+\Algorithm{Bron--Kerbosch}
+{Liệt kê mọi Maximal Clique ($N\le 64$, có pivot; tìm Max Clique / Max Independent Set trên $\overline{G}$)}
+{$O(3^{N/3})$}
+{compactcpp}{source/cpp/graph/bron_kerbosch.cpp}
+
+\Algorithm{Bipartite Edge Coloring}
+{Định lý K\H{o}nig: tô màu cạnh đồ thị hai phía (hỗ trợ cạnh song song) bằng đúng $\Delta$ màu}
+{$O(VE)$}
+{compactcpp}{source/cpp/graph/bipartite_edge_coloring.cpp}
+
+\Algorithm{Strongly Connected Components}
+{Tarjan SCC trên đồ thị có hướng}
+{$\mathcal{O}(V + E)$}
+{compactcpp}{source/cpp/graph/scc_tarjan.cpp}
+
+\Algorithm{Xóa offline (DSU Rollback)}
+{DSU rollback kết hợp D\&C trên segment tree}
+{$\mathcal{O}(T(n) \log n)$}
+{compactcpp}{source/cpp/graph/dsu_rollback.cpp}
+
+\Algorithm{2-SAT}
+{Giải 2-SAT bằng đồ thị kéo theo (implication graph) và SCC.
+\begin{itemize}
+    \item \textbf{Ít nhất một biến đúng ($X \lor Y$)}: Thêm các cạnh $\neg X \to Y$ và $\neg Y \to X$.
+    \item \textbf{Nếu $X$ thì $Y$ ($X \implies Y$)}: Thêm các cạnh $X \to Y$ và $\neg Y \to \neg X$.
+    \item \textbf{Đúng một biến đúng ($X \text{ XOR } Y = 1$)}: $(X \lor Y) \land (\neg X \lor \neg Y)$. Các cạnh: $X \leftrightarrow \neg Y$ và $\neg X \leftrightarrow Y$.
+    \item \textbf{$X$ và $Y$ phải bằng nhau ($X \text{ XOR } Y = 0$)}: $(X \lor \neg Y) \land (\neg X \lor Y)$. Các cạnh: $X \leftrightarrow Y$ và $\neg X \leftrightarrow \neg Y$.
+    \item \textbf{Buộc $X$ đúng/sai}: Thêm cạnh $\neg X \to X$ (buộc đúng), hoặc $X \to \neg X$ (buộc sai).
+    \item \textbf{Nhiều nhất một biến trong $\{X_1, X_2, \dots, X_k\}$ đúng}: Thêm biến prefix $P_i = P_{i-1} \lor X_i$. Các cạnh: $X_i \to P_i$, $P_{i-1} \to P_i$, và $X_i \to \neg P_{i-1}$ (nếu $X_i$ đúng thì mọi biến trước phải sai).
+\end{itemize}
+}
+{$\mathcal{O}(n + m)$}
+{compactcpp}{source/cpp/graph/two_sat.cpp}
+
+\Algorithm{Floyd}
+{Đường đi ngắn nhất mọi cặp/transitive closure/đường đi min-max}
+{$O(n^3)$}
+{compactcpp}{source/cpp/graph/floyd_warshall.cpp}
+
+\Algorithm{Eulerian Path}
+{Hierholzer: tìm đường đi/chu trình Euler.
+\begin{itemize}
+    \item \textbf{Nối từ/chuỗi (De Bruijn/domino)}: Nối từ sao cho đuôi từ trước khớp đầu từ sau. Đỉnh là \textit{trạng thái} (prefix/suffix dài $L-1$ hoặc nửa domino); cạnh có hướng là \textit{đối tượng}. Đường đi Euler đi qua mỗi đối tượng đúng một lần.
+    \item \textbf{Định hướng cạnh vô hướng}: Định hướng cạnh để cân bằng bậc vào/ra (ví dụ $|in-out|\le1$). Thêm cạnh giả (hoặc nối đỉnh bậc lẻ tới đỉnh giả) để mọi bậc chẵn; tìm chu trình Euler rồi định hướng theo lượt duyệt.
+    \item \textbf{Phân rã chu trình không chung cạnh}: Phân rã thành chu trình không chung cạnh. Khả thi $\iff$ đồ thị liên thông và mọi đỉnh bậc chẵn. Tìm chu trình Euler rồi tách các chu trình.
+    \item \textbf{Duyệt lưới bằng đồ thị hàng-cột}: Bài ma trận di chuyển luân phiên hàng/cột: dựng đồ thị hai phía gồm hàng và cột. Ô $(r,c)$ là cạnh nối hàng $r$ với cột $c$. Đường đi Euler duyệt các ô theo hàng-cột-hàng.
+\end{itemize}
+}
+{$\mathcal{O}(m)$}
+{compactcpp}{source/cpp/graph/euler_path.cpp}
+
+\Algorithm{Tô cạnh (Vizing)}
+{Tô cạnh đồ thị đơn bằng tối đa $\Delta+1$ màu}
+{$O(nm)$ thời gian, $O(n^2)$ bộ nhớ}
+{compactcpp}{source/cpp/graph/vizing.cpp}
+
+\Algorithm{Kiểm tra hai phía online}
+{Kiểm tra hai phía online khi thêm cạnh bằng parity DSU}
+{$\mathcal{O}(\alpha(n))$}
+{compactcpp}{source/cpp/graph/online_bipartite.cpp}
+
+\Algorithm{Gomory-Hu Tree}
+{Cây cut tương đương cho max-flow/min-cut mọi cặp}
+{$O(n \cdot \text{MaxFlow})$}
+{compactcpp}{source/cpp/graph/gomory_hu.cpp}
+
+\Algorithm{Critical (Dominator Tree)}
+{Lengauer-Tarjan: immediate dominator từ nguồn $s$}
+{$O(m \log n)$}
+{compactcpp}{source/cpp/graph/dominator_tree.cpp}
+
+\Algorithm{Steiner Tree}
+{Steiner tree nhỏ nhất nối $k$ đỉnh terminal}
+{$O(n \cdot 3^k + m \cdot 2^k \log m)$}
+{compactcpp}{source/cpp/graph/steiner_tree.cpp}
+
+\Algorithm{Stable Marriage}
+{Gale-Shapley giải bài ghép đôi ổn định (Stable Marriage)}
+{$O(n^2)$}
+{compactcpp}{source/cpp/graph/stable_marriage.cpp}

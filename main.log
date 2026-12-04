@@ -1,6 +1,6 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.27)  7 NOV 2026 17:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.27)  4 DEC 2026 12:37
 entering extended mode
- \write18 enabled.
+ restricted \write18 enabled.
  %&-line parsing enabled.
 **main.tex
 (./main.tex
@@ -948,22 +948,46 @@ Package pdftex.def Info: logo_uit.png  used on input line 39.
 (pdftex.def)             Requested size: 514.45496pt x 418.25368pt.
 
 (./main.toc
+LaTeX Font Info:    Calculating math sizes for size <7.6> on input line 5.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <3.8> not available
+(Font)              size <5> substituted on input line 5.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <3.8> not available
+(Font)              size <5> substituted on input line 5.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <3.8> not available
+(Font)              size <5> substituted on input line 5.
+
 LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-))
+)
+Underfull \hbox (badness 5331) in paragraph at lines 40--40
+ [][] []\T5/cmr/m/n/7.6 Dijkstra nhi·u nguçn & 3-Edge- 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+ [][] []\T5/cmr/m/n/7.6 Matroid intersection (maximum 
+ []
+
+)
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
  [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./logo_uit.png>] (./CppTem
-plates.tex
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./logo_uit.png>]
+(./CppTemplates.tex
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
 )
@@ -979,134 +1003,111 @@ LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 3
 (/usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
 File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
-(./source/template/multidimensional.cpp)
-Underfull \hbox (badness 5091) in paragraph at lines 41--42
-[]\T5/cmr/bx/n/8 Duy»t bit 1\T5/cmr/m/n/8 : dòng \T5/cmtt/m/n/8 __builtin_popco
-untll \T5/cmr/m/n/8 cho mask 64-
+Underfull \hbox (badness 10000) in paragraph at lines 16--17
+[]\T5/cmr/bx/n/7.6 Container & Hash\T5/cmr/m/n/7.6 : ID nhä/n²n ^^_÷ñc dòng m£n
+g; c¦n
  []
 
-
-Underfull \hbox (badness 6445) in paragraph at lines 41--42
-\T5/cmtt/m/n/8 mask&=mask-1; }\T5/cmr/m/n/8 ; khæng gåi \T5/cmtt/m/n/8 ctz/clz 
-\T5/cmr/m/n/8 vîi $\OT1/cmr/m/n/8 0$\T5/cmr/m/n/8 . GNU bitset câ
- []
-
-)
-Underfull \hbox (badness 5504) in paragraph at lines 45--57
-[]\T5/cmr/bx/n/8 I/O\T5/cmr/m/n/8 : \T5/cmtt/m/n/8 ios::sync_with_stdio(false);
- cin.tie(nullptr);\T5/cmr/m/n/8 , dòng
- []
-
-(./DataStructure.tex (./source/cpp/data_structure/iterative_segment_tree.cpp)
-(./source/cpp/data_structure/sparse_segment_tree.cpp [1{/usr/share/texmf/fonts/
-enc/dvips/cm-super/cm-super-ts1.enc}])
-(./source/cpp/data_structure/persistent_segment_tree.cpp)
+(./source/template/multidimensional.cpp)) (./DataStructure.tex
+(./DataStructureTheory.tex) (./DataStructureAlgorithms.tex
+(./source/cpp/data_structure/iterative_segment_tree.cpp)
+(./source/cpp/data_structure/sparse_segment_tree.cpp)
+(./source/cpp/data_structure/persistent_segment_tree.cpp [1{/usr/share/texmf/fo
+nts/enc/dvips/cm-super/cm-super-ts1.enc}])
 (./source/cpp/data_structure/parallel_binary_search.cpp)
 (./source/cpp/data_structure/wavelet_tree.cpp)
-(./source/cpp/data_structure/segment_tree_beats.cpp [2])
-(./source/cpp/data_structure/kd_tree.cpp)
+(./source/cpp/data_structure/segment_tree_beats.cpp)
+(./source/cpp/data_structure/kd_tree.cpp [2])
 (./source/cpp/data_structure/fenwick_2d.cpp)
 (./source/cpp/data_structure/implicit_treap.cpp)
-(./source/cpp/data_structure/link_cut_tree.cpp [3])
-(./source/cpp/data_structure/binary_trie.cpp)
+(./source/cpp/data_structure/link_cut_tree.cpp)
+(./source/cpp/data_structure/binary_trie.cpp) [3]
 (./source/cpp/data_structure/li_chao.cpp)
 (./source/cpp/data_structure/line_container.cpp)
 (./source/cpp/data_structure/arpa_trick.cpp)
-(./source/cpp/data_structure/block_array_mo.cpp) [4]
+(./source/cpp/data_structure/block_array_mo.cpp)
 (./source/cpp/data_structure/hash_map.cpp)
 (./source/cpp/data_structure/erasable_priority_queue.cpp)
-(./source/cpp/data_structure/expandable.cpp)
-(./source/cpp/data_structure/interval_set.cpp)) (./Graph.tex (./Matroid.tex
-(./source/cpp/graph/matroid_intersection.cpp [5]))
-(./source/cpp/graph/min_cost_flow.cpp) (./source/cpp/graph/max_flow_dinic.cpp)
-[6] (./source/cpp/graph/hopcroft_karp.cpp) (./source/cpp/graph/hungarian.cpp)
-(./source/cpp/graph/general_matching.cpp) (./source/cpp/graph/bcc.cpp [7])
-(./source/cpp/graph/functional_cycle.cpp) (./source/cpp/graph/scc_tarjan.cpp)
-(./source/cpp/graph/dsu_rollback.cpp) (./source/cpp/graph/two_sat.cpp)
-(./source/cpp/graph/floyd_warshall.cpp) (./source/cpp/graph/euler_path.cpp
-[8]) (./source/cpp/graph/vizing.cpp) (./source/cpp/graph/online_bipartite.cpp)
-(./source/cpp/graph/gomory_hu.cpp) (./source/cpp/graph/dominator_tree.cpp)
-(./source/cpp/graph/prufer.cpp) [9] (./source/cpp/graph/steiner_tree.cpp)
-(./source/cpp/graph/stable_marriage.cpp)) (./Tree.tex
-(./source/cpp/tree/tree_isomorphism.cpp)
-(./source/cpp/tree/centroid_decomposition.cpp) (./source/cpp/tree/hld.cpp))
-(./String.tex [10] (./source/cpp/string/rolling_hash.cpp)
+(./source/cpp/data_structure/expandable.cpp [4])
+(./source/cpp/data_structure/interval_set.cpp))) (./Graph.tex
+(./GraphTheory.tex [5]) (./GraphAlgorithms.tex (./Matroid.tex
+(./source/cpp/graph/matroid_intersection.cpp))
+(./source/cpp/graph/min_cost_flow.cpp [6])
+(./source/cpp/graph/max_flow_dinic.cpp) (./source/cpp/graph/hopcroft_karp.cpp)
+(./source/cpp/graph/hungarian.cpp) [7] (./source/cpp/graph/general_matching.cpp
+) (./source/cpp/graph/bcc.cpp) (./source/cpp/graph/functional_cycle.cpp)
+(./source/cpp/graph/cycle_detection.cpp) (./source/cpp/graph/bron_kerbosch.cpp)
+(./source/cpp/graph/bipartite_edge_coloring.cpp)
+(./source/cpp/graph/scc_tarjan.cpp [8]) (./source/cpp/graph/dsu_rollback.cpp)
+(./source/cpp/graph/two_sat.cpp) (./source/cpp/graph/floyd_warshall.cpp)
+(./source/cpp/graph/euler_path.cpp) (./source/cpp/graph/vizing.cpp [9])
+(./source/cpp/graph/online_bipartite.cpp) (./source/cpp/graph/gomory_hu.cpp)
+(./source/cpp/graph/dominator_tree.cpp) (./source/cpp/graph/steiner_tree.cpp)
+(./source/cpp/graph/stable_marriage.cpp))) (./Tree.tex (./TreeTheory.tex)
+(./TreeAlgorithms.tex (./source/cpp/tree/tree_isomorphism.cpp [10])
+(./source/cpp/tree/centroid_decomposition.cpp) (./source/cpp/tree/hld.cpp)))
+(./String.tex (./StringTheory.tex
+Underfull \hbox (badness 10000) in paragraph at lines 33--34
+[]\T5/cmr/bx/n/7.6 LCP cõa hai suffix b§t ký\T5/cmr/m/n/7.6 : $[]\OT1/cmr/m/n/8
+ (\OML/cmm/m/it/8 S\OT1/cmr/m/n/8 [\OML/cmm/m/it/8 i::\OT1/cmr/m/n/8 ]\OML/cmm/
+m/it/8 ; S\OT1/cmr/m/n/8 [\OML/cmm/m/it/8 j::\OT1/cmr/m/n/8 ]) =
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--40
+[]\T5/cmr/bx/n/7.6 Substring d i nh§t xu§t hi»n $\OMS/cmsy/m/n/8 ^^U \OML/cmm/m
+/it/8 K$ \T5/cmr/bx/n/7.6 l¦n\T5/cmr/m/n/7.6 :
+ []
+
+) (./StringAlgorithms.tex (./source/cpp/string/rolling_hash.cpp) [11]
 (./source/cpp/string/kmp.cpp) (./source/cpp/string/z_algorithm.cpp)
 (./source/cpp/string/aho_corasick.cpp) (./source/cpp/string/suffix_array.cpp)
-Underfull \hbox (badness 6859) in paragraph at lines 60--61
-[]\T5/cmr/bx/n/8 LCP cõa hai suffix b§t ký\T5/cmr/m/n/8 : $[]\OT1/cmr/m/n/8 (\O
-ML/cmm/m/it/8 S\OT1/cmr/m/n/8 [\OML/cmm/m/it/8 i::\OT1/cmr/m/n/8 ]\OML/cmm/m/it
-/8 ; S\OT1/cmr/m/n/8 [\OML/cmm/m/it/8 j::\OT1/cmr/m/n/8 ]) =
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 66--67
-[]\T5/cmr/bx/n/8 Substring d i nh§t xu§t hi»n $\OMS/cmsy/m/n/8 ^^U \OML/cmm/m/i
-t/8 K$ \T5/cmr/bx/n/8 l¦n\T5/cmr/m/n/8 :
- []
-
-(./source/cpp/string/suffix_automaton.cpp [11]) (./source/cpp/string/lyndon.cpp
-) (./source/cpp/string/manacher.cpp) (./source/cpp/string/palindrome_tree.cpp)
-(./source/cpp/string/debruijn.cpp)) (./DP.tex (./source/cpp/dp/reroot_dp.cpp)
-[12] (./source/cpp/dp/dnc_dp.cpp) (./source/cpp/dp/one_d_one_d_dp.cpp)
+(./source/cpp/string/suffix_automaton.cpp) (./source/cpp/string/lyndon.cpp)
+(./source/cpp/string/manacher.cpp [12])
+(./source/cpp/string/palindrome_tree.cpp) (./source/cpp/string/debruijn.cpp)))
+(./DP.tex (./DPTheory.tex) (./DPAlgorithms.tex (./source/cpp/dp/reroot_dp.cpp)
+(./source/cpp/dp/dnc_dp.cpp) [13] (./source/cpp/dp/one_d_one_d_dp.cpp)
 (./source/cpp/dp/alien_dp.cpp) (./source/cpp/dp/convex_hull_trick.cpp)
-(./source/cpp/dp/slope_trick.cpp) (./source/cpp/dp/sos_dp.cpp) [13]
-(./source/cpp/dp/monotonic_queue.cpp) (./source/cpp/dp/expected_value_dp.cpp))
-(./Math.tex
-Overfull \hbox (0.75891pt too wide) detected at line 22
-\OML/cmm/m/it/8 x \OMS/cmsy/m/n/8 ^^Q [] \OML/cmm/m/it/8 a[]M[]\OT1/cmr/m/n/8 (
-\OML/cmm/m/it/8 M[]  []  m[]\OT1/cmr/m/n/8 )([]\OML/cmm/m/it/8 M\OT1/cmr/m/n/8 
-) (\OML/cmm/m/it/8 M \OT1/cmr/m/n/8 = [] \OML/cmm/m/it/8 m[]; M[] \OT1/cmr/m/n/
-8 = \OML/cmm/m/it/8 M=m[]\OT1/cmr/m/n/8 )
- []
-
-(./source/cpp/math/floor_sum.cpp) (./source/cpp/math/rabin_miller.cpp)
-(./source/cpp/math/fast_sieve.cpp) (./source/cpp/math/prime_counter.cpp
-[14]) (./source/cpp/math/pollard_rho.cpp) (./source/cpp/math/primitive_root.cpp
-) (./source/cpp/math/discrete_log_bsgs.cpp) (./source/cpp/math/sqrt_mod.cpp)
-(./source/cpp/math/extended_gcd.cpp) (./source/cpp/math/diophantine.cpp)
-(./source/cpp/math/stern_brocot.cpp) [15]
-Underfull \hbox (badness 10000) in paragraph at lines 117--118
-[]\T5/cmr/bx/n/8 Hockey-Stick & Vandermonde\T5/cmr/m/n/8 : $[][] [] \OT1/cmr/m/
-n/8 = []$\T5/cmr/m/n/8 ;
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 118--119
+(./source/cpp/dp/slope_trick.cpp) (./source/cpp/dp/sos_dp.cpp)
+(./source/cpp/dp/monotonic_queue.cpp) (./source/cpp/dp/expected_value_dp.cpp)))
+(./Math.tex (./MathTheory.tex [14]
+Underfull \hbox (badness 10000) in paragraph at lines 90--91
 [][] []\OML/cmm/m/it/8 g\OT1/cmr/m/n/8 (\OML/cmm/m/it/8 k\OT1/cmr/m/n/8 )  \OMS
 /cmsy/m/n/8 ([])  \OML/cmm/m/it/8 g\OT1/cmr/m/n/8 (\OML/cmm/m/it/8 n\OT1/cmr/m/
 n/8 ) = [][](\OMS/cmsy/m/n/8 ^^@\OT1/cmr/m/n/8 1)[][]\OML/cmm/m/it/8 f\OT1/cmr/
-m/n/8 (\OML/cmm/m/it/8 k\OT1/cmr/m/n/8 )$\T5/cmr/m/n/8 ;
+m/n/8 (\OML/cmm/m/it/8 k\OT1/cmr/m/n/8 )$\T5/cmr/m/n/7.6 ;
  []
 
-(./source/cpp/math/berlekamp_massey.cpp) (./source/cpp/math/fwht.cpp) [16]
+[15]) (./MathAlgorithms.tex (./source/cpp/math/floor_sum.cpp)
+(./source/cpp/math/rabin_miller.cpp [16]) (./source/cpp/math/fast_sieve.cpp)
+(./source/cpp/math/prime_counter.cpp) (./source/cpp/math/pollard_rho.cpp)
+(./source/cpp/math/primitive_root.cpp) (./source/cpp/math/discrete_log_bsgs.cpp
+) (./source/cpp/math/sqrt_mod.cpp) (./source/cpp/math/extended_gcd.cpp)
+(./source/cpp/math/diophantine.cpp [17]) (./source/cpp/math/stern_brocot.cpp)
+(./source/cpp/math/berlekamp_massey.cpp) (./source/cpp/math/fwht.cpp)
 (./source/cpp/math/lagrange.cpp) (./source/cpp/math/ntt.cpp)
-(./source/cpp/math/fft.cpp) (./source/cpp/math/linalg_gauss.cpp [17])
-(./source/cpp/math/xor_basis.cpp) (./source/cpp/math/big_integer.cpp))
-(./Geometry.tex (./source/cpp/geometry/primitive_geometry.cpp) [18]
+(./source/cpp/math/fft.cpp) [18] (./source/cpp/math/linalg_gauss.cpp)
+(./source/cpp/math/xor_basis.cpp) (./source/cpp/math/big_integer.cpp)))
+(./Geometry.tex (./GeometryTheory.tex [19]) (./GeometryAlgorithms.tex
+(./source/cpp/geometry/primitive_geometry.cpp)
 (./source/cpp/geometry/convex_hull.cpp)
 (./source/cpp/geometry/rotating_calipers.cpp)
 (./source/cpp/geometry/minkowski_sum.cpp)
 (./source/cpp/geometry/point_in_convex.cpp)
 (./source/cpp/geometry/line_hull_intersection.cpp)
 (./source/cpp/geometry/polygon_raycast.cpp)
-(./source/cpp/geometry/halfplane_intersection.cpp [19])
+(./source/cpp/geometry/halfplane_intersection.cpp [20])
 (./source/cpp/geometry/smallest_enclosing_circle.cpp)
 (./source/cpp/geometry/circle_tangents.cpp)
-(./source/cpp/geometry/area_union_rectangles.cpp [20])
+(./source/cpp/geometry/area_union_rectangles.cpp)
 (./source/cpp/geometry/manhattan_mst.cpp)
-(./source/cpp/geometry/planar_dual.cpp)) (./source/template/template.cpp)
+(./source/cpp/geometry/planar_dual.cpp [21]))) (./Transformations.tex [22])
+(./UtilityAlgorithms.tex (./source/template/template.cpp)
 (./source/template/debug.cpp) (./source/pseudocode/compile_scripts.txt)
-(./source/cpp/utility/expression.cpp [21]) (./source/cpp/utility/johnson.cpp)
-(./FracturingSearch.tex (./source/pseudocode/fracturing_search.txt))
-(./source/cpp/utility/calendar.cpp) (./source/cpp/utility/interactive.cpp
-[22]) (./source/cpp/utility/bit_tricks.cpp) (./Transformations.tex [23])
-LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
-159.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
-File: ts1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
-) [24]
+(./source/cpp/utility/expression.cpp) (./source/cpp/utility/johnson.cpp)
+(./source/cpp/utility/interactive.cpp [23])
+(./source/cpp/utility/bit_tricks.cpp) (./FracturingSearch.tex
+(./source/pseudocode/fracturing_search.txt))) [24]
 
 enddocument/afterlastpage: lastpage setting LastPage.
 (./main.aux)
@@ -1114,41 +1115,41 @@ enddocument/afterlastpage: lastpage setting LastPage.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 1.2pt have occurred.
+
  ) 
 Here is how much of TeX's memory you used:
- 22259 strings out of 474222
- 419173 string characters out of 5748733
- 4071975 words of memory out of 5000000
- 43779 multiletter control sequences out of 15000+600000
- 577746 words of font info for 75 fonts, out of 8000000 for 9000
+ 22466 strings out of 474222
+ 422616 string characters out of 5748733
+ 4314975 words of memory out of 5000000
+ 43942 multiletter control sequences out of 15000+600000
+ 581878 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,13n,95p,818b,2093s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,13n,95p,870b,2212s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/s
 hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
-m/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></
-usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></u
-sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></us
-r/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/
-type1/public/cm-super/sftt0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/v
-ntex/vnr/vnbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx12
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx8.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr5.pfb></usr/share/texlive/texmf-di
-st/fonts/type1/vntex/vnr/vnr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/vn
-tex/vnr/vnr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti8.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (25 pages, 881589 bytes).
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msam7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx10.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/vntex/vnr/vnbx12.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/vntex/vnr/vnbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/v
+ntex/vnr/vnr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr8.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti8.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb>
+Output written on main.pdf (25 pages, 840682 bytes).
 PDF statistics:
- 216 PDF objects out of 1000 (max. 8388607)
- 136 compressed objects within 2 object streams
+ 186 PDF objects out of 1000 (max. 8388607)
+ 118 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  18 words of extra memory for PDF output out of 10000 (max. 10000000)
 

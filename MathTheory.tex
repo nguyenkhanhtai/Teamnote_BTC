@@ -1,0 +1,232 @@
+\subsubsection{Công thức số học}
+Số học modulo, rút gọn số mũ Euler mở rộng, Legendre, Wilson, Frobenius Coin, Floor Trick, CRT, Fibonacci
+
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Rút gọn số mũ Euler mở rộng} ($\forall a, m$):
+    $$ a^b \equiv a^{(b \bmod \phi(m)) + \phi(m)} \pmod m \quad (b \ge \phi(m)) $$
+    \item \textbf{Công thức Legendre ($v_p(n!)$)}: $v_p(n!) = \sum_{k=1}^\infty \lfloor \frac{n}{p^k} \rfloor = \frac{n - S_p(n)}{p - 1}$.
+    \item \textbf{LTE}: $v_p(x)$ là số mũ của nguyên tố $p$ trong $x\ne0$. Với $a,b,n$ nguyên dương, $a\ne b$, $n\ge1$: nếu $p$ lẻ, $p\mid a-b$, $p\nmid ab$, thì $v_p(a^n-b^n)=v_p(a-b)+v_p(n)$. Nếu $p$ lẻ, $p\mid a+b$, $p\nmid ab$, $n$ lẻ: $v_p(a^n+b^n)=v_p(a+b)+v_p(n)$. Với $a,b$ lẻ và $p=2$: $n$ lẻ cho $v_2(a^n-b^n)=v_2(a-b)$; $n$ chẵn cho $v_2(a^n-b^n)=v_2(a-b)+v_2(a+b)+v_2(n)-1$. Dùng tính mức chia hết của hiệu/tổng lũy thừa mà không tính số lớn.
+    \item \textbf{Định lý Wilson}: $(p - 1)! \equiv -1 \pmod p \iff p$ nguyên tố $\implies (p - 2)! \equiv 1 \pmod p$.
+    \item \textbf{Định lý Chicken McNugget (Frobenius Coin)}: Với $a,b>1$ nguyên, $\gcd(a,b)=1$, số lớn nhất không biểu diễn được dạng $ax+by$ ($x,y\in\mathbb Z_{\ge0}$, không giới hạn) là $g=ab-a-b$; mọi $n\ge g+1=(a-1)(b-1)$ đều được. Có $\frac{(a-1)(b-1)}{2}$ số không âm không biểu diễn được. Ví dụ $(3,5)$: thiếu $1,2,4,7$, mọi $n\ge8$ đều được. Nếu có mệnh giá $1$: mọi $n\ge0$ đều được. Nếu $d=\gcd(a,b)>1$: có vô hạn số không biểu diễn được; xét $n$ cần $d\mid n$, rồi chia $a,b,n$ cho $d$.
+    \item \textbf{Floor Trick ($O(\sqrt{n})$ nhóm)}:
+\begin{lstlisting}
+for (int l = 1, r; l <= n; l = r + 1) {
+    int v = n / l; r = n / v;
+}
+\end{lstlisting}
+    \item \textbf{Định lý số dư Trung Hoa (CRT)}: $x \equiv a_i \pmod{m_i}$.
+    $$ x \equiv \sum_{i=1}^k a_i M_i (M_i^{-1} \bmod m_i) \pmod M \quad (M = \prod m_i, M_i = M/m_i) $$
+    \item \textbf{Fibonacci}: $\gcd(F_m, F_n) = F_{\gcd(m, n)}$, $F_{2n} = F_n(2F_{n+1} - F_n)$.
+\end{itemize}
+
+\noindent\textbf{Số lũy thừa bậc $k$ phân biệt modulo $N$} ($k,N\ge1$): $R_k(N)=|\{x^k\bmod N:0\le x<N\}|$, tính cả $0$; $R_k(1)=1$. Với $p$ nguyên tố, $N=\prod_i p_i^{e_i}$, CRT cho $R_k(N)=\prod_i R_k(p_i^{e_i})$; riêng $R_k(p)=1+\frac{p-1}{\gcd(k,p-1)}$. Tổng quát:
+\[
+R_k(p^e)=1+\sum_{t=0}^{\lfloor(e-1)/k\rfloor}U_k(p^{e-kt}).
+\]
+Ở đây $U_k(p^r)$ đếm giá trị $x^k\bmod p^r$ với $p\nmid x$:
+$p$ lẻ: $U_k(p^r)=\frac{p^{r-1}(p-1)}{\gcd(k,p^{r-1}(p-1))}$;
+$U_k(2)=1$; với $r\ge2$, $U_k(2^r)=\frac{2}{\gcd(k,2)}\cdot\frac{2^{r-2}}{\gcd(k,2^{r-2})}$.
+Viết $x=p^t u$, $p\nmid u$: $kt\ge e$ cho $0$; còn lại có valuation $kt$, các nhóm không trùng. Ví dụ $R_2(9)=4$: $\{0,1,4,7\}$.
+
+\noindent\textbf{Biến đổi áp dụng:}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 23
+\item \textbf{Gom nhóm thương (Quotient Grouping)}: $\lfloor N/k\rfloor$ có $O(\sqrt N)$ giá trị khác nhau. Với $1\le l\le N$, nhóm cùng thương kết thúc ở $r=\lfloor N/\lfloor N/l\rfloor\rfloor$; tiếp theo $l=r+1$.
+% Transformation 57
+\item \textbf{Bộ ba Pythagoras}: Nguyên thủy: $(a,b,c)=(u^2-v^2,2uv,u^2+v^2)$, $u>v\ge1$, $\gcd(u,v)=1$, khác parity. Sinh mọi bộ bằng lấy bội $k(a,b,c)$; nếu $c\le C$, duyệt $u^2+v^2\le C$, $k\le C/c$.
+% Transformation 58
+\item \textbf{Factorial: nhánh nhỏ và nhánh khó (CRRC K)}: Tìm $a!/(b!c!)=N$, chọn $b\ge c$, đặt $d=a-b$. Nếu $d\ge c$, $N\ge\binom{2c}{c}$ chặn $c$; nhánh $d<c$ phải khai thác chia hết theo prime valuations. Với $N\le10^9$, editorial dùng $d\le20$; cutoff thực nghiệm, chưa chứng minh ở đây.
+\item \textbf{LCM $\to$ Bitwise OR theo thừa số nguyên tố}: Với $M=\prod_{j=0}^{P-1} p_j^{e_j}$ ($M\le10^{18}\implies P\le15$), nén mỗi $A_i$ thành bitmask $P$ bit: bit $j$ bật $\iff p_j^{e_j}\mid A_i$ (nếu cần $\text{LCM}=M$ thì lọc $A_i\mid M$; nếu cần $M\mid\text{LCM}$ thì giữ mọi $A_i$). Bài toán quy về tìm/đếm dãy con có bitwise OR $=2^P-1$: dùng SOS DP tính \texttt{sub[mask]} + Bao hàm--Loại trừ ($2^{\text{sub}[m]}-1$, $\binom{\text{sub}[m]}{k}$, hoặc $\text{sub}[m]^k$) trong $O(P\cdot2^P)$.
+\end{itemize}
+
+\subsubsection{GCD, Bézout và đổi mốc}
+\noindent\textbf{Bézout (tổng quát)}: Với $a_1,\ldots,a_n\in\mathbb Z$ không đồng thời bằng 0, $g=\gcd(|a_1|,\ldots,|a_n|)$: tồn tại $c_i\in\mathbb Z$ sao cho $\sum_i c_i a_i=g$. Mọi tổ hợp nguyên tạo đúng các bội của $g$: $\sum_i c_i a_i=x$ có nghiệm iff $g\mid x$. \textbf{Cue}: cộng/trừ các bước tùy ý $\to$ gcd các bước chia hết độ dịch chuyển; nghịch đảo modulo $\to ax+my=1$ (cần $\gcd(a,m)=1$). Hệ số được âm; yêu cầu $c_i\ge0$ thì gcd chia hết chưa đủ. Extended GCD tìm hệ số cho hai số, ghép dần cho nhiều số.
+
+\noindent\textbf{GCD: cộng/trừ và đổi mốc}
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \setlength{\parsep}{0pt}
+    \item $\gcd(u,v)=\gcd(u,v+ku)=\gcd(v,u\bmod v)$ ($k\in\mathbb Z$, $v\ne0$ cho modulo); $\gcd(cu,cv)=|c|\gcd(u,v)$. Cộng/trừ bội giữ các ước chung.
+    \item Đặt $d_i=a_{i+1}-a_i$, $g=\gcd|d_i|$: $\gcd(a_1,\ldots,a_n)=\gcd(a_1,g)$; tịnh tiến: $\gcd(a_1+b,\ldots,a_n+b)=\gcd(a_1+b,g)$ (Row GCD). Phải giữ mốc; $\gcd(z,0)=|z|$.
+    \item $\gcd(pu+qv,ru+sv)=\gcd(u,v)$ nếu $ps-qr=\pm1$ (phép ngược có hệ số nguyên). Tổ hợp tùy ý chưa chắc giữ gcd, vd. $(u+v,u-v)$.
+\end{itemize}
+
+\noindent\textbf{Biến đổi áp dụng:}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 49
+\item \textbf{Cùng lớp dư $\to$ GCD các hiệu}: Đặt $d_i=a_{i+1}-a_i$, $g=\gcd_{i<n}|d_i|$. Khi đó $g=\gcd_{i>1}|a_i-a_1|=\gcd_{i<j}|a_i-a_j|$ (hiệu cặp là tổng hiệu kề). Với $g>0$, mọi $a_i$ nằm trên lưới $a_1+g\mathbb Z$; $g$ là modulo lớn nhất để tất cả cùng dư. Tịnh tiến cả mảng hoặc đổi thứ tự không đổi $g$. Cue: khoảng cách giữa giá trị/cùng lớp dư $\to$ xét gcd hiệu, không phải gcd giá trị. Thêm $2u-v$ giữ lưới vì $u,v\equiv a_1\pmod g\implies2u-v\equiv a_1\pmod g$ (CF1477A). $g=0$: mọi giá trị bằng nhau, xét riêng.
+\end{itemize}
+
+\subsubsection{Hàm nhân tính và M\"obius Inversion}
+Tích chập Dirichlet, nghịch đảo M\"obius, tổng GCD/LCM
+
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Euler Phi \& M\"obius}: $\phi(n) = n \prod_{p \mid n} (1 - 1/p)$, $\sum_{d \mid n} \phi(d) = n$, $\sum_{d \mid n} \mu(d) = [n = 1]$.
+    \item \textbf{Dirichlet \& Inversion}: $(f * g)(n) = \sum_{d \mid n} f(d) g(n / d)$.
+    $$ f(n) = \sum_{d \mid n} g(d) \iff g(n) = \sum_{d \mid n} \mu(d) f(n / d) $$
+    \item \textbf{Đếm cặp nguyên tố cùng nhau}:
+    $$ \sum_{i=1}^n \sum_{j=1}^m [\gcd(i, j) = 1] = \sum_{d=1}^{\min(n, m)} \mu(d) \left\lfloor \frac{n}{d} \right\rfloor \left\lfloor \frac{m}{d} \right\rfloor $$
+    \item \textbf{Tổng GCD trên mọi cặp}:
+    $$ \sum_{i=1}^n \sum_{j=1}^m \gcd(i, j) = \sum_{g=1}^{\min(n, m)} \phi(g) \left\lfloor \frac{n}{g} \right\rfloor \left\lfloor \frac{m}{g} \right\rfloor $$
+    \item \textbf{Tổng LCM trên mọi cặp} ($S(x) = \frac{x(x+1)}{2}$):
+    $$ \sum_{i \le n, j \le m} \text{lcm}(i, j) = \sum_{g} g \sum_{d} d^2 \mu(d) S\left(\left\lfloor \frac{n}{gd} \right\rfloor\right) S\left(\left\lfloor \frac{m}{gd} \right\rfloor\right) $$
+\end{itemize}
+
+\subsubsection{Công thức tổ hợp}
+Đẳng thức nhị thức, Hockey-stick, Vandermonde, Inversion, Stars and Bars, Catalan, Stirling; đếm cây/đường đi: mục~\ref{graph:counting-theory}
+
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Đẳng thức nhị thức}: $\binom{n}{k} = \binom{n}{n-k} = \binom{n-1}{k-1} + \binom{n-1}{k}$; $k \binom{n}{k} = n \binom{n-1}{k-1}$; $\frac{1}{k+1}\binom{n}{k} = \frac{1}{n+1}\binom{n+1}{k+1}$; $\binom{n}{k} \binom{k}{m} = \binom{n}{m} \binom{n-m}{k-m}$; Đối số trên âm: $\binom{-n}{k} = (-1)^k \binom{n+k-1}{k}$.
+    \item \textbf{Tổng nhị thức}: $\sum_{k=0}^n \binom{n}{k} = 2^n$; $\sum_{k=0}^n (-1)^k \binom{n}{k} = [n = 0]$; $\sum_{k \text{ chẵn}} \binom{n}{k} = \sum_{k \text{ lẻ}} \binom{n}{k} = 2^{n-1}$; $\sum_{k=0}^n k \binom{n}{k} = n 2^{n-1}$; $\sum_{k=0}^n k^2 \binom{n}{k} = n(n+1) 2^{n-2}$; $\sum_{k=0}^n \frac{1}{k+1}\binom{n}{k} = \frac{2^{n+1}-1}{n+1}$.
+    \item \textbf{Hockey-Stick \& Vandermonde}: $\sum_{i=r}^n \binom{i}{r} = \binom{n+1}{r+1}$; $\sum_{i=0}^k \binom{n+i}{i} = \binom{n+k+1}{k}$; $\sum_{k=0}^r \binom{m}{k} \binom{n}{r-k} = \binom{m+n}{r} \implies \sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}$.
+    \item \textbf{Binomial Inversion và sai phân}: $f(n) = \sum_{k=0}^n \binom{n}{k} g(k) \iff g(n) = \sum_{k=0}^n (-1)^{n-k} \binom{n}{k} f(k)$; Dạng tổng phía trên: $f(n) = \sum_{k=n}^N \binom{k}{n} g(k) \iff g(n) = \sum_{k=n}^N (-1)^{k-n} \binom{k}{n} f(k)$; $\sum_{k=0}^n (-1)^{n-k} \binom{n}{k} k^m = n! \left\{ \begin{matrix} m \\ n \end{matrix} \right\}$ ($0$ nếu $m<n$, $n!$ nếu $m=n$).
+    \item \textbf{Stars and Bars}: $x_i \ge 0 \implies \binom{n + k - 1}{k - 1}$; $x_i \ge 1 \implies \binom{n - 1}{k - 1}$; $x_i \ge c_i \implies n' = n - \sum c_i$.
+    \item \textbf{Derangements}: $D_0 = 1, D_1 = 0, D_n = (n - 1)(D_{n-1} + D_{n-2}) = n D_{n-1} + (-1)^n \approx [n! / e]$.
+    \item \textbf{Catalan \& Reflection Principle}: $C_n=\frac{1}{n+1}\binom{2n}{n}$. Đường đi $(0,0)\to(n,m)$ (phải/lên) không chạm $y=x+c$ ($c>0$): $\binom{n+m}{n}-\binom{n+m}{n+c}$ (đối xứng $(n,m)$ qua $y=x+c$ thành $(m-c,n+c)$). Chặn 2 đường $y=x+a$ và $y=x-b$ ($a,b>0$): phản xạ luân phiên + Bao hàm--Loại trừ trong $O(\frac{n+m}{a+b})$.
+    \item \textbf{Nguyên lý phản xạ (Reflection Principle)}: Đường đi $(0,0)\to(n,m)$ không chạm $y = x + k$ ($k > 0$): $\binom{n + m}{m} - \binom{n + m}{m - k}$.
+    \item \textbf{Định lý Ballot}: A có $a$ phiếu, B có $b$ ($a>b$). Xác suất A luôn dẫn trước nghiêm ngặt: $\frac{a - b}{a + b}$.
+    \item \textbf{Số Stirling loại 1 và 2}: $\left[ \begin{matrix} n \\ k \end{matrix} \right] = \left[ \begin{matrix} n-1 \\ k-1 \end{matrix} \right] + (n-1) \left[ \begin{matrix} n-1 \\ k \end{matrix} \right]$, $\left\{ \begin{matrix} n \\ k \end{matrix} \right\} = \left\{ \begin{matrix} n-1 \\ k-1 \end{matrix} \right\} + k \left\{ \begin{matrix} n-1 \\ k \end{matrix} \right\}$.
+    $x^n = \sum_{k=0}^n \left\{ \begin{matrix} n \\ k \end{matrix} \right\} x^{\underline{k}} \implies \sum_{i=1}^n i^k = \sum_{j=0}^k \left\{ \begin{matrix} k \\ j \end{matrix} \right\} j! \binom{n + 1}{j + 1}$.
+    \item \textbf{Chu kỳ hoán vị}: Với hoán vị $\pi$ của $n$ phần tử có $c$ chu kỳ (tính cả điểm cố định), số phép đổi chỗ hai vị trí bất kỳ ít nhất để về identity là $n-c$. Mỗi chu kỳ dài $\ell$ cần $\ell-1$ lần. Biến hoán vị $A$ thành $B$: xét $\pi(i)=\operatorname{pos}_B(A_i)$. Không áp dụng cho chỉ đổi hai vị trí kề nhau.
+    \item \textbf{Eulerian numbers}: $E(n,k)$ đếm hoán vị $n$ phần tử có đúng $k$ vị trí giảm $a_i>a_{i+1}$. $E(0,0)=1$; với $n\ge1$, $E(n,k)=(n-k)E(n-1,k-1)+(k+1)E(n-1,k)$, chỉ tính $0\le k<n$, các chỉ số khác bằng $0$. Với $n\ge1$, cũng bằng số hoán vị có đúng $k$ vị trí $a_i>i$ (chỉ số từ $1$).
+    \item \textbf{PIE}: $|\bigcup_{i=1}^n A_i| = \sum_{\emptyset \ne J} (-1)^{|J|-1} |\bigcap_{j \in J} A_j|$; Thuộc đúng $r$ tập: $\sum_{m=r}^n (-1)^{m-r} \binom{m}{r} \sum_{|X|=m} |\bigcap_{i \in X} A_i|$.
+    \item \textbf{Định lý Lucas}: $\binom{n}{k} \equiv \prod_{i} \binom{n_i}{k_i} \pmod p$ (chữ số cơ số $p$).
+\end{itemize}
+
+\noindent\textbf{Biến đổi áp dụng:}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 24
+\item \textbf{Đếm chính xác $\to$ bù/PIE}: Đếm trạng thái hợp lệ qua $\text{tổng}-\text{không hợp lệ}$, Stars \& Bars, PIE.
+% Transformation 41
+\item \textbf{Dirichlet/Pigeonhole (4-Sum $a_x+a_y=a_z+a_w$)}: Các giá trị nguyên dương phân biệt: Có tối đa $2\max A$ giá trị tổng. Nếu $\binom N2>2\max A$, pigeonhole bảo đảm hai cặp trùng tổng. Hash tổng $\to$ cặp chỉ số trong $O(N^2)$; tính phân biệt của các giá trị bảo đảm bốn chỉ số khác nhau.
+% Transformation 43
+\item \textbf{Không bao nhau $\to$ Antichain (Sperner)}: Chọn các tập con/bitmask sao cho không tập nào chứa tập khác: tối đa $\binom n{\lfloor n/2\rfloor}$. \textbf{Construction}: lấy tất cả tập có đúng $\lfloor n/2\rfloor$ phần tử (cùng popcount nên không bao nhau). Đạt cận khi được chọn từ toàn bộ tập con; có ràng buộc thêm phải kiểm tra lại. Ví dụ: $N$ là tích $n$ prime khác nhau, chọn các ước không chia nhau $\to$ lấy tích của đúng $\lfloor n/2\rfloor$ prime.
+\end{itemize}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 19 (counting)
+\item \textbf{Đếm đúng $k$ $\to$ inversion/PIE}: Từ số cách thuộc ít nhất $k$ tập, dùng Binomial Inversion/PIE để đếm số cách thuộc đúng $k$ tập.
+\end{itemize}
+
+\subsubsection{Hàm sinh, cấp số và chuỗi Taylor}
+OGF, EGF, khai triển Taylor, tích phân số Simpson
+
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item OGF: $A(x) = \sum a_n x^n$; EGF: $A(x) = \sum a_n \frac{x^n}{n!}$.
+    \item $\frac{1}{1-x} = \sum_{n \ge 0} x^n$, $\frac{1}{(1-x)^k} = \sum_{n \ge 0} \binom{n+k-1}{k-1} x^n$.
+    \item $e^x = \sum_{n \ge 0} \frac{x^n}{n!}$, $\ln(1 - x) = -\sum_{n \ge 1} \frac{x^n}{n}$, $(1+x)^\alpha = \sum_{n \ge 0} \binom{\alpha}{n} x^n$.
+    \item \textbf{Công thức Simpson}: $\int_a^{a+2h} f(x)dx \approx \frac{h}{3}(f(a) + 4f(a+h) + f(a + 2h))$.
+\end{itemize}
+
+\noindent\textbf{Biến đổi áp dụng:}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 32
+\item \textbf{Bình phương $\to$ tổng số lẻ}: $x^2=1+3+5+\cdots+(2x-1)=\sum_{i=1}^x(2i-1)$.
+% Transformation 33
+\item \textbf{Dãy chữ số 1 $\to$ tổng cấp số nhân}: $\underbrace{11\ldots1}_{i\text{ chữ số}}=1+10+\cdots+10^{i-1}=\frac{10^i-1}{9}$.
+\end{itemize}
+
+\subsubsection{Nội suy đa thức: công thức và điều kiện}
+\textbf{Công thức:} Với $d+1$ điểm phân biệt $(x_i,y_i)$ và $\deg f\le d$,
+\[
+f(X)=\sum_{i=0}^{d}y_i\prod_{\substack{0\le j\le d\\j\ne i}}\frac{X-x_j}{x_i-x_j}.
+\]
+Code dùng $x_i=i$, nên $\prod_{j\ne i}(i-j)=(-1)^{d-i}i!(d-i)!$:
+\[
+f(X)=\sum_{i=0}^{d}y_i\frac{(-1)^{d-i}}{i!(d-i)!}
+\prod_{\substack{0\le j\le d\\j\ne i}}(X-j).
+\]
+Trong modulo $p$, phép chia là nhân nghịch đảo; tích tiền tố/hậu tố tính các tích bỏ $i$ trong $O(d)$.\\
+\textbf{Khi dùng:} Cần $f(N)$ với $N$ rất lớn, biết $f$ là đa thức bậc tối đa $d$ và tính được $f(0),\dots,f(d)$ nhanh. Không suy ra tính đa thức chỉ từ vài giá trị đầu.\\
+\textbf{Ví dụ:} $S_k(N)=\sum_{i=1}^{N}i^k$ có bậc $k+1$: lập $y[0..k+1]$ bằng tổng tiền tố, gọi \texttt{lagrange(y,N,p)}. Tương tự, đếm cách chọn $k$ phần tử từ $N$ phần tử: $\binom{N}{k}$ là đa thức bậc $k$.\\
+\textbf{Điều kiện code:} $y[i]=f(i)$, modulo nguyên tố $p$, số điểm $d+1<p$; với tổng lũy thừa cần $k+2<p$. Mỗi lần tính tốn $O(d+\log p)$, gồm nghịch đảo modulo.
+
+\subsubsection{Công thức Formal Power Series (FPS)}
+Công thức thao tác đa thức bằng phương pháp Newton và convolution
+
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Nghịch đảo ($Q=P^{-1}$)}: $Q_k \equiv Q_{k-1}(2 - P Q_{k-1}) \pmod{x^{2^k}}$, khởi đầu $Q_0 = P(0)^{-1}$.
+    \item \textbf{Đạo hàm và tích phân}: $P'(x) = \sum i a_i x^{i-1}$, $\int P(x) = \sum \frac{a_i}{i+1} x^{i+1}$.
+    \item \textbf{Logarithm}: $\ln P(x) = \int \frac{P'(x)}{P(x)} dx \pmod{x^n}$ (cần $P(0) = 1$).
+    \item \textbf{Hàm mũ}: $Q_k \equiv Q_{k-1}(1 - \ln Q_{k-1} + P) \pmod{x^{2^k}}$ (cần $P(0) = 0$).
+    \item \textbf{Căn bậc hai}: $Q_k \equiv \frac{1}{2}(Q_{k-1} + P Q_{k-1}^{-1}) \pmod{x^{2^k}}$ ($P(0)$ là thặng dư bậc hai).
+    \item \textbf{Lũy thừa}: $P(x)^k = \exp(k \ln P(x))$. Nếu $P(x) = c x^d (1 + Q(x))$, $P(x)^k = c^k x^{k d} \exp(k \ln(1 + Q(x)))$.
+    \item \textbf{Chia lấy thương và dư ($A = BQ + R$)}: Với $\text{rev}_k(P) = x^k P(1/x)$:
+    $$\text{rev}_{n-m}(Q) \equiv \text{rev}_n(A) \cdot (\text{rev}_m(B))^{-1} \pmod{x^{n-m+1}}, \quad R = A - BQ$$
+    \item \textbf{Taylor Shift $P(x + c)$}: $P(x + c) = \sum_{k=0}^n \frac{x^k}{k!} \sum_{i=k}^n (i! a_i) \frac{c^{i-k}}{(i-k)!}$. Convolution dãy $A_i=i!a_i$ đảo ngược với $B_j = \frac{c^j}{j!}$.
+    \item \textbf{Convolution modulo tùy ý (MTT)}: Tách $A=A_1B+A_0$, $B= \lceil\sqrt{M}\rceil \approx 32000$. Tính $(A_1B_1),(A_1B_0+A_0B_1),(A_0B_0)$ bằng bốn FFT.
+\end{itemize}
+
+\subsubsection{Burnside Lemma \& P\'olya Theorem}
+Đếm lớp tương đương dưới tác động nhóm: necklace, bracelet
+
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item $|Classes| = \frac{1}{|G|} \sum_{g \in G} |Fix(g)| = \frac{1}{|G|} \sum_{g \in G} k^{c(g)}$.
+    \item \textbf{Necklace (chỉ $n$ phép xoay)}: $N(n, k) = \frac{1}{n} \sum_{d \mid n} \phi(d) k^{n / d}$.
+    \item \textbf{Bracelet (xoay và đối xứng)}:
+    \begin{itemize}
+        \item $n$ lẻ: $B(n, k) = \frac{1}{2} N(n, k) + \frac{1}{2} k^{(n+1)/2}$.
+        \item $n$ chẵn: $B(n, k) = \frac{1}{2} N(n, k) + \frac{1}{4} (k^{n/2} + k^{n/2 + 1})$.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Game: Invariant, Symmetric, Nim, DP}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \item \textbf{Invariant / Symmetric}: Tìm bất biến giữ P-pos (vd. bốc $1..k$: $n\equiv 0\pmod{k+1}$ thua). Hoặc ghép nước đi thành cặp đối xứng/perfect matching: đối thủ đi một nửa, ta phản chiếu nửa kia.
+    \item \textbf{Nim \& Sprague--Grundy}: DAG normal play (hết nước thua): $G(u)=\text{mex}\{G(v)\mid u\to v\}$, độc lập $G=\bigoplus G_i$; thua $\iff G=0$, thắng thì giảm đống chứa MSB của $G$ về $a_i\oplus G$.
+    \emph{Mis\`ere} (lấy cuối thua): mọi đống $\le 1\implies$ thua iff số đống 1 lẻ; có đống $>1\implies$ chơi như Nim, khi còn đúng 1 đống $>1$ thì hạ về $0$ hoặc $1$ để còn lẻ đống 1.
+    \emph{Staircase}: chuyển $i\to i-1$ (0 bỏ) $\implies G=\bigoplus_{i\text{ lẻ}} a_i$.
+    \emph{Wythoff}: bốc 1 đống hoặc 2 đống bằng nhau; thua $\iff a=\lfloor k\varphi\rfloor, b=a+k$ ($k=b-a,\varphi=\frac{1+\sqrt5}{2}$).
+    \emph{Green Hackenbush (cây)}: $g(u)=\bigoplus_{v\in\text{child}(u)}(g(v)+1)$.
+    \item \textbf{Game DP \& Retrograde}: Lá (hết nước) = LOSE; kề LOSE $\implies$ WIN; mọi kề đều WIN $\implies$ LOSE. Có chu trình/hòa: BFS ngược từ lá, kề LOSE $\to$ WIN, kề WIN giảm $\text{out\_deg}[u]$ (về $0\to$ LOSE), còn lại = DRAW ($O(V+E)$).
+\end{itemize}
+
+\subsubsection{Xác suất và kỳ vọng}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \item \textbf{Tuyến tính \& Chỉ báo}: $E[\sum c_i X_i]=\sum c_i E[X_i]$ (kể cả phụ thuộc). $I_A=[A] \implies E[I_A]=P(A)$, $E[\sum I_{A_i}]=\sum P(A_i)$; $\text{Cov}(I_A,I_B)=P(A\cap B)-P(A)P(B)$, $\text{Var}(\sum I_i)=\sum \text{Var}(I_i)+2\sum_{i<j}\text{Cov}(I_i,I_j)$.
+    \item \textbf{Tail-sum \& Min--Max IE}: $X\in\mathbb{Z}_{\ge 0}\implies E[X]=\sum_{k\ge 1}P(X\ge k)$. $E[\max S]=\sum_{\emptyset\ne T\subseteq S}(-1)^{|T|-1}E[\min T]$ ($\min\leftrightarrow\max$). Coupon trọng số $p_i$: $E[\min T]=(\sum_{i\in T}p_i)^{-1}$; đều: $nH_n$. Hình học: $E=1/p$, $\text{Var}=(1-p)/p^2$.
+    \item \textbf{Markov DP, Bậc cao \& BĐT}: $E[u]=(c_u+\sum_{v\ne u}P_{uv}E[v])/(1-P_{uu})$ (cây: $E[u]=A_u E[\text{par}]+B_u$). $E[(X+1)^k]=\sum_{j=0}^k\tbinom{k}{j}E[X^j]$. Wald: $E[\sum_{i=1}^\tau X_i]=E[\tau]E[X_1]$. Markov: $P(X\ge a)\le E[X]/a$; Chebyshev: $P(|X-\mu|\ge k\sigma)\le 1/k^2$.
+    \item \textbf{Martingale \& OST}: $E[M_{t+1}\mid X_{0..t}]=M_t \implies E[M_\tau]=E[M_0]$ (cần $\tau\le C$, hoặc $E[\tau]<\infty$ \& $|\Delta M_t|\le C$, hoặc $|M_{t\wedge\tau}|\le C$ \& $\tau<\infty$).
+    \item \textbf{Hàm thế tính $E[\tau]$}: Tìm $\Phi$ có $E[\Delta\Phi\mid X_t]=-1 \implies M_t=\Phi(X_t)+t \implies E[\tau]=\Phi(X_0)-E[\Phi(X_\tau)]$. Hệ đối xứng: đặt $\Phi=\sum f(a_i)$ ($\sum a_i=\text{const}\implies$ tự chọn $f(0)=0,f(1)$); nhiều đích: thêm $E[\Delta\Psi]=0$ giải $P(X_\tau)$.
+    \item \textbf{Kinh điển}: Walk 1D ($x\in[0,N]$, $+1$ xs $p$, $-1$ xs $q=1-p$): $p=q\implies P(N)=x/N$, $E[\tau]=x(N-x)$; $p\ne q$ ($r=q/p$) $\implies P(N)=(1-r^x)/(1-r^N)$, $E[\tau]=(N P(N)-x)/(p-q)$. Chờ xâu $S[1..L]$ (trên $\Sigma$): $E[\tau]=\sum_{k\in\text{Border}(S)}\Sigma^k$ (KMP; không đều: $\prod_{i=1}^k p_{S[i]}^{-1}$).
+\end{itemize}
+
+\subsubsection{Đại số: đổi biến và biểu diễn}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 14
+\item \textbf{Tỉ số tổng có trọng số $\to$ trung bình tỉ số}: Với $w_i\ge0$, $b_i>0$, $\frac{\sum_iw_ia_i}{\sum_iw_ib_i}$ là trung bình có trọng số của $a_i/b_i$, trọng số mới $w_ib_i$. Vì vậy nằm trong $[\min_i(a_i/b_i),\max_i(a_i/b_i)]$. Không trọng số: $w_i=1$.
+% Transformation 34
+\item \textbf{Dãy tăng/giảm $\to$ biến không âm}: Bỏ ràng buộc thứ tự bằng chênh lệch kề. Nếu $A_1\le\cdots\le A_n$, đặt $D_i=A_i-A_{i-1}\ge0$; nếu $A_1\ge\cdots\ge A_n$, đặt $D_i=A_{i-1}-A_i\ge0$ ($i\ge2$). Thứ tự nghiêm ngặt cần $D_i\ge1$. Khôi phục $A_i=A_1+\sum_{j=2}^iD_j$ (tăng), hoặc $A_i=A_1-\sum_{j=2}^iD_j$ (giảm).
+% Transformation 38
+\item \textbf{Tích $\to$ tổng}: $ab=\binom{a+b}{2}-\binom a2-\binom b2$; $\prod A_i\to\sum\log A_i$ (hoặc log xác suất).
+% Transformation 46
+\item \textbf{Hiệu kề / prefix $\to$ swap}: $a_i'=a_{i-1}+a_{i+1}-a_i$ swap hai hiệu kề. XOR $a_i$ vào hai hàng xóm swap hai prefix XOR $P_{i-1},P_i$. Mọi swap kề được phép $\to$ so multiset; giữ biên $a_1$ (hiệu), $P_n$ (prefix XOR).
+\end{itemize}
+
+\subsubsection{Điều kiện toàn cục và sai phân cục bộ}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 37 (adjacent)
+\item \textbf{Thu nhỏ điều kiện: toàn cục $\to$ cục bộ}: Tìm điều kiện trên các phần tử kề/cửa sổ nhỏ tương đương điều kiện cả dãy. Sau sắp xếp, $\min_{i\ne j}|A_i-A_j|=\min_i(A_{i+1}-A_i)$; $A_j-A_i\ge(j-i)D\iff A'_{i+1}\ge A'_i$ ($A'_i=A_i-iD$). Cấp số cộng $\iff$ mọi bộ ba liên tiếp thỏa $A_i+A_{i+2}=2A_{i+1}$; áp dụng ngang/dọc biến hình chữ nhật cấp số cộng thành vùng cửa sổ $3\times3$ hợp lệ (LFAC2 2011A).
+\end{itemize}

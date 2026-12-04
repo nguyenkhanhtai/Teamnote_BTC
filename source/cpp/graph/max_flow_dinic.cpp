@@ -8,7 +8,7 @@ namespace notebook::graph {
   // Directed residual network. add_edge returns forward edge ID; self-loops supported.
   struct Dinic {
     struct Edge { int from,to; int capacity,flow; }; vector<Edge>edges;
-    vector<vector<int>> adj; vector<int> level, next;
+    vector<vector<int>> adj; vector<int> level, next, bal;
     int dfs(int u, int sink, int pushed) {
       if (u == sink) return pushed;
       for (int& i = next[u]; i < static_cast<int>(adj[u].size()); ++i) {
@@ -19,11 +19,14 @@ namespace notebook::graph {
       }
       return 0;
     }
-    Dinic(int n) : adj(n), level(n), next(n) {}
+    Dinic(int n) : adj(n), level(n), next(n), bal(n, 0) {}
     int add_edge(int u, int v, int capacity) {
       assert(capacity >= 0); int id = edges.size(); adj[u].push_back(id);
       adj[v].push_back(id + 1); edges.push_back( {u, v, capacity, 0});
       edges.push_back( {v, u, 0, 0}); return id;
+    }
+    int add_bounded(int u, int v, int lo, int hi) {
+      assert(0 <= lo && lo <= hi); bal[v] += lo; bal[u] -= lo; return add_edge(u, v, hi - lo);
     }
     int max_flow(int source, int sink, int limit = LLONG_MAX){
       assert(source != sink); int total = 0;
@@ -47,7 +50,6 @@ namespace notebook::graph {
         }
       }
       return total;
-      // additional flow; mutates residual network.
     }
     vector<bool> source_side(int source) const {
       vector<bool>seen(adj.size()); queue<int>q; q.push(source); seen[source]=true;
@@ -59,6 +61,13 @@ namespace notebook::graph {
         }
       }
       return seen;
+    }
+    int max_flow_bounded(int s, int t) { // Max-flow [lo,hi]; -1 if infeasible.
+      int n=adj.size(), ss=n, tt=n+1, need=0; adj.resize(n+2); level.resize(n+2); next.resize(n+2);
+      for(int u=0;u<n;++u){ if(bal[u]>0){add_edge(ss,u,bal[u]);need+=bal[u];} if(bal[u]<0)add_edge(u,tt,-bal[u]); }
+      int id=add_edge(t,s,LLONG_MAX); if(max_flow(ss,tt)<need) return -1;
+      int f0=edges[id].flow; edges[id].capacity=edges[id].flow=edges[id^1].capacity=edges[id^1].flow=0;
+      return f0 + max_flow(s, t);
     }
   };
 //NOTEBOOK_END

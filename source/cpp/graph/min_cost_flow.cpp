@@ -10,10 +10,16 @@ namespace notebook::graph {
   struct MinCostFlow {
     struct Edge { int to,rev; int cap,cost; }; vector<vector<Edge>>g;
     struct Result { int flow, cost; };
-    MinCostFlow(int n) : g(n) {}
+    vector<int> bal; int base_cost = 0;
+    MinCostFlow(int n) : g(n), bal(n, 0) {}
     void add_edge(int u, int v, int cap, int cost) {
       assert(cap >= 0); int a = g[u].size(), b = g[v].size();
       g[u].push_back( {v,b+(u==v),cap,cost}); g[v].push_back( {u,a,0,-cost});
+    }
+    void add_bounded(int u, int v, int lo, int hi, int c) {
+      assert(0 <= lo && lo <= hi);
+      if (c >= 0) { add_edge(u, v, hi - lo, c); bal[v] += lo; bal[u] -= lo; base_cost += lo * c; }
+      else { add_edge(v, u, hi - lo, -c); bal[v] += hi; bal[u] -= hi; base_cost += hi * c; }
     }
     Result send(int s, int t, int limit) {
       assert(s!=t&&limit>=0); int n=g.size(); constexpr int inf=1LL<<60;
@@ -54,6 +60,14 @@ namespace notebook::graph {
         result.flow += f; result.cost += f * cost;
       }
       return result;
+    }
+    Result send_bounded(int s, int t) { // Min-cost max-flow [lo,hi]; {-1,0} if infeasible.
+      int n=g.size(), ss=n, tt=n+1, need=0, inf=1LL<<60; g.resize(n+2);
+      for(int u=0;u<n;++u){ if(bal[u]>0){add_edge(ss,u,bal[u],0);need+=bal[u];} if(bal[u]<0)add_edge(u,tt,-bal[u],0); }
+      int idx=g[t].size(); add_edge(t,s,inf,0); auto r1=send(ss,tt,need);
+      if (r1.flow < need) return {-1, 0};
+      int rev=g[t][idx].rev, f0=g[s][rev].cap; g[t][idx].cap=g[s][rev].cap=0;
+      auto r2=send(s,t,inf); return {f0+r2.flow, base_cost+r1.cost+r2.cost};
     }
   };
 //NOTEBOOK_END

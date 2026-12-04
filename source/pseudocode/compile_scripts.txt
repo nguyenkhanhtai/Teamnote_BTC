@@ -17,3 +17,7 @@ if errorlevel 1 exit /b 1
 "%~dpn1.exe"
 :: Run in cmd: run.bat "my solution.cpp"
 :: Files: run.bat main.cpp < input.txt > output.txt
+
+# 15m checkpoint timer (Linux; stop: pkill -f "sleep 900")
+i=0; while sleep 900; do i=$((i+15)); notify-send -u critical "${i}p" "Check/Doi bai!"; done &
+# Fallback: zenity --warning --text="${i}p Check/Doi bai!" &

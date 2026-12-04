@@ -1,0 +1,55 @@
+\subsection{Template}
+\inputminted[]{cpp}{source/template/template.cpp}
+
+\subsection{Debugging}
+\inputminted[]{cpp}{source/template/debug.cpp}
+
+\subsection{Script biên dịch và chạy}
+Cần \texttt{g++} trong PATH (Windows: MinGW-w64). Truyền tên file nguồn; dừng nếu biên dịch lỗi.
+\inputminted[]{}{source/pseudocode/compile_scripts.txt}
+
+\subsection{Phân tích biểu thức (Expression Parsing)}
+\inputminted[]{cpp}{source/cpp/utility/expression.cpp}
+
+\subsection{Lập lịch Johnson}
+\inputminted[]{cpp}{source/cpp/utility/johnson.cpp}
+\subsection{Lịch (Calendar) \& Josephus}
+Zeller (Sun=0..Sat=6): nếu $m<3$ thì $m+=12,y--$; $h=(d+\lfloor13(m+1)/5\rfloor+K+\lfloor K/4\rfloor+\lfloor J/4\rfloor+5J)\bmod 7$ ($K=y\bmod100,J=\lfloor y/100\rfloor$), thứ $=(h+6)\bmod 7$. Josephus (0-indexed): $f(1)=0,f(n)=(f(n-1)+k)\bmod n$; $k=2\implies 2(n-2^{\lfloor\log_2 n\rfloor})$.
+
+\subsection{Kỹ thuật interactive}
+\inputminted[]{cpp}{source/cpp/utility/interactive.cpp}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \item \textbf{Kiểm tra ba phía}: So sánh hai nhóm $A,B$ cùng kích thước; khi có một mục tiêu và baseline bằng nhau đã biết, trả lời xác định mục tiêu ở $A$, $B$ hoặc nhóm còn lại $C$.
+    \item \textbf{Gộp truy vấn}: Hỏi $\gcd(X,\prod p_i^{e_i})$ để khôi phục số mũ các nguyên tố đã chọn; tránh tràn tích. Suy ra nhóm cuối khi biết tổng.
+    \item \textbf{Chuẩn hóa}: Với $1\le x\le10^d$, tổng chữ số $S(x(10^d-1))=9d$; đưa trạng thái về $9d$, rồi cộng mục tiêu$-9d$.
+    \item \textbf{Top hai theo chi phí}: Xáo trộn phần tử còn lại; so với phần tử nhì trước phần tử nhất để ít truy vấn cực đại thật.
+    \item \textbf{Đỉnh cực đại/lan truyền}: Cache giá trị đã hỏi, giữ witness cho đỉnh còn khả thi. Dò mìn: số mìn còn lại $=0$ thì các ô chưa biết an toàn; bằng số ô chưa biết thì tất cả là mìn. Tiếp tục trừ các phương trình chồng nhau.
+\end{itemize}
+
+\subsection{Random, Bit Tricks, Bitset}
+\inputminted[]{cpp}{source/cpp/utility/bit_tricks.cpp}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Bitwise Disjoint Partitioning}: Mọi $p\ne q\in[0,n)$ khác nhau ở ít nhất 1 bit $i<\lceil\log_2 n\rceil$; chia $A_i=\{x\mid x_i=0\},B_i=\{x\mid x_i=1\}$ tách mọi cặp trong $O(\log n)$ bước.
+    \item \textbf{LSA Trick (Logarithmic Subarray Aggregator)}: Với phép toán đơn điệu ($\gcd,\&,|$), cố định đầu phải $r$, dãy giá trị đoạn $[l,r]$ chỉ đổi $\le O(\log(\max A))$ lần. Duy trì danh sách \texttt{cur} gồm $\{val, l_{\min}\}$ (gộp phần tử kề cùng giá trị khi chuyển $r\to r+1$ với $a_r$): xử lý mọi đoạn con trong $O(N\log(\max A))$ không cần Sparse Table.
+\end{itemize}
+
+
+
+\subsection{Chiến thuật thi đấu \& Checklist}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \item \textbf{Thứ tự ngồi}: \textbf{Bảo (máy) $>$ Tài $>$ Cường}.
+    \item \textbf{Cường (bài khó từ đầu giờ)}: Đọc thấy \emph{dễ / nhiều team AC} $\to$ chuyển ngay cho \textbf{Tài \& Bảo}. Thấy \emph{vừa / khó}: tìm hướng hoặc \emph{nhận xét có hệ quả rõ} (chưa rõ thì giữ lại); sau \textbf{15--45p} chưa ra $\to$ bàn giao kế máy, thả lỏng, đọc bài khác.
+    \item \textbf{Bảo \& Tài (máy + kề máy)}: Bảo xuất phát đầu, bài dễ code luôn; hai người luôn ngồi cạnh nhau thảo luận code. \textcolor{red}{\textbf{Trước khi code}}: kế máy hỏi \emph{đang code gì}; phải rõ \emph{code gì \& thế nào}, chưa rõ thì bàn thêm.
+    \item \textbf{Phân loại \& Bản đồ đề}: Phủ 100\% đề trong 60--75p đầu (tóm tắt 1 dòng + giới hạn + nhãn: L1 ăn ngay, L2 tiềm năng/khớp teamnote, L3 để sau/cài trâu, L4 bỏ sớm). Kẹt lâu thuật/cài $\to$ chuyển bài; \emph{Checkpoint 15p}: chưa có nhận xét có hệ quả $\to$ hạ nhãn/đổi bài.
+    \item \textbf{Đọc Standings}: \emph{AC sớm (15--50p), ít AC, ít WA} $\to$ code gọn, 1 chìa khóa/trúng tủ (ưu tiên Cường; giữ checkpoint 15p nếu chỉ 1 team top AC). \emph{AC sớm + nhiều WA} $\to$ bẫy tham lam/edge case (brute test nhỏ). \emph{First AC muộn (90--150p+)} $\to$ cài trâu/rất khó, để sau nếu còn L2.
+    \item \textbf{Khi WA \& Bàn giao}: WA 3--5p chưa thấy lỗi $\to$ có bài khác thì \textbf{in code} (tab \texttt{Print}) nhường máy, chưa có thì viết \textbf{stress test} 5--10p; WA 2 lần liên tiếp $\to$ nhờ người khác đọc lại đề gốc. \emph{Bàn giao (2p)}: chỉ nêu đề gốc sạch + nhận xét đã chứng minh + hướng cũ kẹt ở đâu (tránh lây ngõ cụt).
+    \item \textbf{Máy trống \& 60p cuối}: Máy trống giữa giờ $\to$ chạy \textbf{brute-force} ($N\le 6$) tìm quy luật cho bài khó đang nghĩ, không code bừa. \textcolor{red}{\textbf{60p cuối (Freeze)}}: dừng 1p chốt tối đa \textbf{1--2 bài} xác suất AC cao nhất để dồn lực dứt điểm, bỏ hẳn các bài còn lại.
+    \item \textbf{Checklist nộp bài}: \textcolor{red}{\textbf{Giới hạn \& edge case ($N=0,1$, âm, mất liên thông)?}} Reset biến toàn cục; kích thước mảng \& chỉ số 0/1; tràn số (\texttt{long long}/\texttt{\_\_int128}); thiếu \texttt{return}; epsilon (\texttt{1e-9}); fast I/O (\texttt{cin.tie(0)}, \texttt{'\textbackslash n'}).
+\end{itemize}
+
+\input{FracturingSearch.tex}

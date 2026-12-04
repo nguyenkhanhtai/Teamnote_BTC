@@ -130,3 +130,14 @@ framexleftmargin=0pt
 	
 	\IfEmptyTF{#5}{}{\IfEmptyTF{#4}{\inputminted[]{cpp}{#5}}{\inputminted[]{#4}{#5}}}
 }
+
+% Theory and implementation topics share the third heading level inside each chapter.
+\makeatletter
+\newenvironment{NotebookTopics}{%
+  \renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+    {-1.5ex plus -.5ex minus -.2ex}{.5ex plus .2ex}%
+    {\normalfont\normalsize\bfseries}}%
+  \let\subsection\subsubsection
+}{%
+}
+\makeatother

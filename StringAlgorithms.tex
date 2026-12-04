@@ -1,0 +1,49 @@
+\Algorithm{Rolling Hash (61-bit Mersenne)}
+{Hash kép/Mersenne 61-bit ($2^{61}-1$), base chung do người gọi chọn (so sánh có xác suất lỗi)}
+{$O(n)$ dựng, $O(1)$ truy vấn substring}
+{compactcpp}{source/cpp/string/rolling_hash.cpp}
+
+\Algorithm{KMP}
+{Prefix function $\pi$ và tìm mẫu tuyến tính}
+{$O(n + m)$}
+{compactcpp}{source/cpp/string/kmp.cpp}
+
+\Algorithm{Z-Algorithm}
+{Z-array: $z[i] = \text{LCP}(S, S[i..n-1])$ và tìm mẫu qua $S = P + \# + T$}
+{$O(n + m)$}
+{compactcpp}{source/cpp/string/z_algorithm.cpp}
+
+\Algorithm{Aho Corasick}
+{Tìm nhiều mẫu trên trie, dựng failure/exit link bằng BFS}
+{$O(26\sum |P_i| + |T| + \text{matches})$}
+{compactcpp}{source/cpp/string/aho_corasick.cpp}
+
+\Algorithm{Suffix Array}
+{Dựng suffix array bằng doubling, tính LCP bằng Kasai}
+{$O(n \log n)$ dựng, $O(n)$ LCP}
+{compactcpp}{source/cpp/string/suffix_array.cpp}
+
+\Algorithm{Suffix Automaton}
+{DAWG tối tiểu, mỗi đường đi từ gốc ứng với một substring của $S$}
+{$O(n\log |\Sigma|)$ dựng}
+{compactcpp}{source/cpp/string/suffix_automaton.cpp}
+
+\Algorithm{Lyndon Factorization}
+{Duval: phân tích chuỗi thành từ Lyndon $s_1 \ge s_2 \ge \dots \ge s_k$ và tìm phép xoay nhỏ nhất}
+{$O(n)$ thời gian; các đoạn trả về/chuỗi nhân đôi dùng $O(n)$ bộ nhớ}
+{compactcpp}{source/cpp/string/lyndon.cpp}
+
+\Algorithm{Manacher}
+{Tìm bán kính palindrome lớn nhất tại mỗi vị trí}
+{$O(n)$}
+{compactcpp}{source/cpp/string/manacher.cpp}
+
+\Algorithm{Palindrome Tree}
+{EERTREE: biểu diễn mọi palindrome phân biệt và các link chuyển}
+{$O(n)$}
+{compactcpp}{source/cpp/string/palindrome_tree.cpp}
+
+\Algorithm{De Bruijn (FKM)}
+{Sinh dãy vòng chứa mỗi từ dài $n$ đúng một lần: nối các từ Lyndon có độ dài là ước của $n$ theo thứ tự từ điển. Dạng tuyến tính: thêm $n-1$ ký tự đầu của dãy vòng.}
+{$O(k^n)$ thời gian, $O(n)$ bộ nhớ phụ; $O(1)$ khấu hao mỗi ký tự sinh ra}
+{compactcpp}{source/cpp/string/debruijn.cpp}

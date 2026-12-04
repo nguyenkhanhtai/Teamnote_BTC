@@ -39,4 +39,6 @@ int leading_zeros(int x) {
 }
 int popcount(int x) { return __builtin_popcountll(x); }
 int lowest_bit(int x) { assert(x >= 0); return x & -x; }
+uint64_t rng_seed = 88172645463325252ULL; // xorshift64 (nonzero seed)
+uint64_t rng64() { rng_seed^=rng_seed<<13; rng_seed^=rng_seed>>7; return rng_seed^=rng_seed<<17; }
 // Permutation/matching DP: next position = popcount(mask), no extra step state.

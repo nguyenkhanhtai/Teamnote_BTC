@@ -2,133 +2,180 @@
 \babel@toc {vietnamese}{}\relax 
 \contentsline {section}{Tối ưu hằng số}{1}{}%
 \contentsline {section}{\numberline {1}Cấu trúc dữ liệu}{1}{}%
-\contentsline {subsection}{\numberline {1.1}Iterative Segment Tree}{1}{}%
-\contentsline {subsection}{\numberline {1.2}Lazy Segment Tree (lưu ý cài đặt)}{1}{}%
-\contentsline {subsection}{\numberline {1.3}Sparse Segment Tree}{1}{}%
-\contentsline {subsection}{\numberline {1.4}Cartesian Tree}{2}{}%
-\contentsline {subsection}{\numberline {1.5}Persistent Segment Tree}{2}{}%
-\contentsline {subsection}{\numberline {1.6}Parallel Binary Search}{2}{}%
-\contentsline {subsection}{\numberline {1.7}Wavelet Tree}{2}{}%
-\contentsline {subsection}{\numberline {1.8}Segment Tree Beat}{2}{}%
-\contentsline {subsection}{\numberline {1.9}Kd Tree}{3}{}%
-\contentsline {subsection}{\numberline {1.10}BIT2D}{3}{}%
-\contentsline {subsection}{\numberline {1.11}Treap}{3}{}%
-\contentsline {subsection}{\numberline {1.12}Splay Tree / Link - cut Tree}{3}{}%
-\contentsline {subsection}{\numberline {1.13}Trie}{4}{}%
-\contentsline {subsection}{\numberline {1.14}Lichao Tree}{4}{}%
-\contentsline {subsection}{\numberline {1.15}Line Container}{4}{}%
-\contentsline {subsection}{\numberline {1.16}Arpa Trick}{4}{}%
-\contentsline {subsection}{\numberline {1.17}Chia căn (Square Root Decomposition)}{4}{}%
-\contentsline {subsection}{\numberline {1.18}Hash Map (SplitMix64)}{5}{}%
-\contentsline {subsection}{\numberline {1.19}Erasable Priority Queue}{5}{}%
-\contentsline {subsection}{\numberline {1.20}Cấu trúc mở rộng (Binary Doubling)}{5}{}%
-\contentsline {subsection}{\numberline {1.21}Interval Set}{5}{}%
+\contentsline {subsection}{\numberline {1.1}Lý thuyết cấu trúc dữ liệu}{1}{}%
+\contentsline {subsubsection}{\numberline {1.1.1}Mảng hiệu, prefix sum và phân hoạch theo ngưỡng}{1}{}%
+\contentsline {subsubsection}{\numberline {1.1.2}Lazy Segment Tree (lưu ý cài đặt)}{1}{}%
+\contentsline {subsubsection}{\numberline {1.1.3}Cartesian Tree}{1}{}%
+\contentsline {subsection}{\numberline {1.2}Thuật toán cấu trúc dữ liệu}{1}{}%
+\contentsline {subsubsection}{\numberline {1.2.1}Iterative Segment Tree}{1}{}%
+\contentsline {subsubsection}{\numberline {1.2.2}Sparse Segment Tree}{1}{}%
+\contentsline {subsubsection}{\numberline {1.2.3}Persistent Segment Tree}{2}{}%
+\contentsline {subsubsection}{\numberline {1.2.4}Parallel Binary Search}{2}{}%
+\contentsline {subsubsection}{\numberline {1.2.5}Wavelet Tree}{2}{}%
+\contentsline {subsubsection}{\numberline {1.2.6}Segment Tree Beat}{2}{}%
+\contentsline {subsubsection}{\numberline {1.2.7}Kd Tree}{2}{}%
+\contentsline {subsubsection}{\numberline {1.2.8}BIT2D}{3}{}%
+\contentsline {subsubsection}{\numberline {1.2.9}Treap}{3}{}%
+\contentsline {subsubsection}{\numberline {1.2.10}Splay Tree / Link - cut Tree}{3}{}%
+\contentsline {subsubsection}{\numberline {1.2.11}Trie}{3}{}%
+\contentsline {subsubsection}{\numberline {1.2.12}Lichao Tree}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.13}Line Container}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.14}Arpa Trick}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.15}Chia căn (Square Root Decomposition)}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.16}Hash Map (SplitMix64)}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.17}Erasable Priority Queue}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.18}Cấu trúc mở rộng (Binary Doubling)}{4}{}%
+\contentsline {subsubsection}{\numberline {1.2.19}Interval Set}{5}{}%
 \contentsline {section}{\numberline {2}Đồ thị}{5}{}%
-\contentsline {subsection}{\numberline {2.1}Matroid: nhận diện và các loại}{5}{}%
-\contentsline {subsection}{\numberline {2.2}Matroid intersection (maximum cardinality)}{5}{}%
-\contentsline {subsection}{\numberline {2.3}Đếm thứ tự topo trên cây/rừng}{6}{}%
-\contentsline {subsection}{\numberline {2.4}Minimum Cost Flow}{6}{}%
-\contentsline {subsection}{\numberline {2.5}MinCut - MaxFlow}{6}{}%
-\contentsline {subsection}{\numberline {2.6}Bipartite Matching}{6}{}%
-\contentsline {subsection}{\numberline {2.7}Hungarian Matching}{7}{}%
-\contentsline {subsection}{\numberline {2.8}General Matching}{7}{}%
-\contentsline {subsection}{\numberline {2.9}Biconnected Component}{7}{}%
-\contentsline {subsection}{\numberline {2.10}Functional Cycle}{8}{}%
-\contentsline {subsection}{\numberline {2.11}Strongly Connected Components}{8}{}%
-\contentsline {subsection}{\numberline {2.12}Xóa offline (DSU Rollback)}{8}{}%
-\contentsline {subsection}{\numberline {2.13}2-SAT}{8}{}%
-\contentsline {subsection}{\numberline {2.14}Floyd}{8}{}%
-\contentsline {subsection}{\numberline {2.15}Eulerian Path}{8}{}%
-\contentsline {subsection}{\numberline {2.16}Định lý Vizing}{9}{}%
-\contentsline {subsection}{\numberline {2.17}Kiểm tra hai phía online}{9}{}%
-\contentsline {subsection}{\numberline {2.18}Gomory-Hu Tree}{9}{}%
-\contentsline {subsection}{\numberline {2.19}Critical (Dominator Tree)}{9}{}%
-\contentsline {subsection}{\numberline {2.20}Prufer}{9}{}%
-\contentsline {subsection}{\numberline {2.21}Steiner Tree}{10}{}%
-\contentsline {subsection}{\numberline {2.22}Stable Marriage}{10}{}%
+\contentsline {subsection}{\numberline {2.1}Lý thuyết đồ thị}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.1}Đồ thị hai phía: matching và cover}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.2}DAG: path cover, antichain và topo}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.3}Dãy bậc: đồ thị đơn và hai phía}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.4}Đếm cây khung và đường đi}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.5}Đồ thị phẳng: công thức Euler}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.6}Tô màu đỉnh và cạnh (Graph Coloring)}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.7}Matroid: cấu trúc độc lập và các loại}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.8}Mô hình hóa: ràng buộc, luồng và đồ thị kéo theo}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.9}Liên thông động và các phép hoán đổi}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.10}Dijkstra nhiều nguồn \& 3-Edge-Connected}{6}{}%
+\contentsline {subsubsection}{\numberline {2.1.11}Đồ thị đặc biệt: Tournament \& Chordal}{6}{}%
+\contentsline {subsection}{\numberline {2.2}Thuật toán đồ thị}{6}{}%
+\contentsline {subsubsection}{\numberline {2.2.1}Matroid intersection (maximum cardinality)}{6}{}%
+\contentsline {subsubsection}{\numberline {2.2.2}Dựng dãy bậc (Havel--Hakimi)}{6}{}%
+\contentsline {subsubsection}{\numberline {2.2.3}Đếm MST}{6}{}%
+\contentsline {subsubsection}{\numberline {2.2.4}Minimum Cost Flow}{6}{}%
+\contentsline {subsubsection}{\numberline {2.2.5}MinCut - MaxFlow}{7}{}%
+\contentsline {subsubsection}{\numberline {2.2.6}Bipartite Matching}{7}{}%
+\contentsline {subsubsection}{\numberline {2.2.7}Hungarian Matching}{7}{}%
+\contentsline {subsubsection}{\numberline {2.2.8}General Matching}{7}{}%
+\contentsline {subsubsection}{\numberline {2.2.9}Biconnected Component}{8}{}%
+\contentsline {subsubsection}{\numberline {2.2.10}Functional Cycle}{8}{}%
+\contentsline {subsubsection}{\numberline {2.2.11}Cycle Detection}{8}{}%
+\contentsline {subsubsection}{\numberline {2.2.12}Bron--Kerbosch}{8}{}%
+\contentsline {subsubsection}{\numberline {2.2.13}Bipartite Edge Coloring}{8}{}%
+\contentsline {subsubsection}{\numberline {2.2.14}Strongly Connected Components}{9}{}%
+\contentsline {subsubsection}{\numberline {2.2.15}Xóa offline (DSU Rollback)}{9}{}%
+\contentsline {subsubsection}{\numberline {2.2.16}2-SAT}{9}{}%
+\contentsline {subsubsection}{\numberline {2.2.17}Floyd}{9}{}%
+\contentsline {subsubsection}{\numberline {2.2.18}Eulerian Path}{9}{}%
+\contentsline {subsubsection}{\numberline {2.2.19}Tô cạnh (Vizing)}{9}{}%
+\contentsline {subsubsection}{\numberline {2.2.20}Kiểm tra hai phía online}{10}{}%
+\contentsline {subsubsection}{\numberline {2.2.21}Gomory-Hu Tree}{10}{}%
+\contentsline {subsubsection}{\numberline {2.2.22}Critical (Dominator Tree)}{10}{}%
+\contentsline {subsubsection}{\numberline {2.2.23}Steiner Tree}{10}{}%
+\contentsline {subsubsection}{\numberline {2.2.24}Stable Marriage}{10}{}%
 \contentsline {section}{\numberline {3}Cây}{10}{}%
-\contentsline {subsection}{\numberline {3.1}Tree Isomorphism}{10}{}%
-\contentsline {subsection}{\numberline {3.2}Centroid Decomposition}{10}{}%
-\contentsline {subsection}{\numberline {3.3}Heavy-Light Decomposition}{10}{}%
-\contentsline {section}{\numberline {4}Chuỗi}{10}{}%
-\contentsline {subsection}{\numberline {4.1}Chiến lược giải bài chuỗi}{10}{}%
-\contentsline {subsection}{\numberline {4.2}Rolling Hash (61-bit Mersenne)}{11}{}%
-\contentsline {subsection}{\numberline {4.3}KMP}{11}{}%
-\contentsline {subsection}{\numberline {4.4}Z-Algorithm}{11}{}%
-\contentsline {subsection}{\numberline {4.5}Aho Corasick}{11}{}%
-\contentsline {subsection}{\numberline {4.6}Suffix Array}{11}{}%
-\contentsline {subsection}{\numberline {4.7}Suffix Automaton}{12}{}%
-\contentsline {subsection}{\numberline {4.8}Lyndon Factorization}{12}{}%
-\contentsline {subsection}{\numberline {4.9}Manacher}{12}{}%
-\contentsline {subsection}{\numberline {4.10}Palindrome Tree}{12}{}%
-\contentsline {subsection}{\numberline {4.11}De Bruijn (FKM)}{12}{}%
-\contentsline {section}{\numberline {5}Quy hoạch động (DP)}{12}{}%
-\contentsline {subsection}{\numberline {5.1}Reroot DP}{12}{}%
-\contentsline {subsection}{\numberline {5.2}Divide-and-Conquer DP và bất đẳng thức tứ giác}{13}{}%
-\contentsline {subsection}{\numberline {5.3}Tối ưu DP 1D/1D}{13}{}%
-\contentsline {subsection}{\numberline {5.4}Alien DP}{13}{}%
-\contentsline {subsection}{\numberline {5.5}Convex Hull Trick}{13}{}%
-\contentsline {subsection}{\numberline {5.6}Slope Trick}{13}{}%
-\contentsline {subsection}{\numberline {5.7}Bitmask DP}{13}{}%
-\contentsline {subsection}{\numberline {5.8}SOS DP}{13}{}%
-\contentsline {subsection}{\numberline {5.9}Tối ưu bằng monotonic queue}{14}{}%
-\contentsline {subsection}{\numberline {5.10}Expected Value Trick}{14}{}%
-\contentsline {section}{\numberline {6}Toán học}{14}{}%
-\contentsline {subsection}{\numberline {6.1}Công thức số học}{14}{}%
-\contentsline {subsection}{\numberline {6.2}Like-Euclid Floor Sum}{14}{}%
-\contentsline {subsection}{\numberline {6.3}Rabin-Miller}{14}{}%
-\contentsline {subsection}{\numberline {6.4}Sàng phân đoạn (Segmented Sieve)}{14}{}%
-\contentsline {subsection}{\numberline {6.5}Đếm nguyên tố (Prime Counting)}{14}{}%
-\contentsline {subsection}{\numberline {6.6}Pollard Rho}{15}{}%
-\contentsline {subsection}{\numberline {6.7}Primitive Root}{15}{}%
-\contentsline {subsection}{\numberline {6.8}Baby-step Giant-Step}{15}{}%
-\contentsline {subsection}{\numberline {6.9}Căn modulo (Tonelli-Shanks)}{15}{}%
-\contentsline {subsection}{\numberline {6.10}Extended GCD}{15}{}%
-\contentsline {subsection}{\numberline {6.11}Diophantine}{15}{}%
-\contentsline {subsection}{\numberline {6.12}Stern-Brocot Tree}{15}{}%
-\contentsline {subsection}{\numberline {6.13}Hàm nhân tính và M\"obius Inversion}{16}{}%
-\contentsline {subsection}{\numberline {6.14}Công thức tổ hợp}{16}{}%
-\contentsline {subsection}{\numberline {6.15}Hàm sinh (Generating Functions) và chuỗi Taylor}{16}{}%
-\contentsline {subsection}{\numberline {6.16}Truy hồi tuyến tính (Berlekamp-Massey)}{16}{}%
-\contentsline {subsection}{\numberline {6.17}FWHT}{16}{}%
-\contentsline {subsection}{\numberline {6.18}Lagrange}{17}{}%
-\contentsline {subsection}{\numberline {6.19}NTT (Number Theoretic Transform)}{17}{}%
-\contentsline {subsection}{\numberline {6.20}FFT (Fast Fourier Transform)}{17}{}%
-\contentsline {subsection}{\numberline {6.21}Công thức Formal Power Series (FPS)}{17}{}%
-\contentsline {subsection}{\numberline {6.22}Đại số tuyến tính (Gauss)}{17}{}%
-\contentsline {subsection}{\numberline {6.23}XOR Linear Basis}{18}{}%
-\contentsline {subsection}{\numberline {6.24}Burnside Lemma \& P\'olya Theorem}{18}{}%
-\contentsline {subsection}{\numberline {6.25}Game: Invariant, Symmetric, Nim, DP}{18}{}%
-\contentsline {subsection}{\numberline {6.26}Xác suất và kỳ vọng}{18}{}%
-\contentsline {subsection}{\numberline {6.27}Bignum}{18}{}%
-\contentsline {section}{\numberline {7}Hình học}{18}{}%
-\contentsline {subsection}{\numberline {7.1}Primitive Geometry}{18}{}%
-\contentsline {subsection}{\numberline {7.2}Convex Hull}{19}{}%
-\contentsline {subsection}{\numberline {7.3}Rotating Calipers}{19}{}%
-\contentsline {subsection}{\numberline {7.4}Minkowski Sum}{19}{}%
-\contentsline {subsection}{\numberline {7.5}Point in Convex Polygon}{19}{}%
-\contentsline {subsection}{\numberline {7.6}Line Hull Intersection}{19}{}%
-\contentsline {subsection}{\numberline {7.7}Polygon Raycast}{19}{}%
-\contentsline {subsection}{\numberline {7.8}Half-plane Intersection}{19}{}%
-\contentsline {subsection}{\numberline {7.9}Smallest Enclosing Circle}{20}{}%
-\contentsline {subsection}{\numberline {7.10}Circle Tangents}{20}{}%
-\contentsline {subsection}{\numberline {7.11}Công thức hình học}{20}{}%
-\contentsline {subsection}{\numberline {7.12}AREA}{20}{}%
-\contentsline {subsection}{\numberline {7.13}Manhattan MST}{21}{}%
-\contentsline {subsection}{\numberline {7.14}Planar Dual Graph}{21}{}%
-\contentsline {section}{\numberline {8}Tiện ích và kỹ thuật}{21}{}%
-\contentsline {subsection}{\numberline {8.1}Template}{21}{}%
-\contentsline {subsection}{\numberline {8.2}Debugging}{21}{}%
-\contentsline {subsection}{\numberline {8.3}Script biên dịch và chạy}{21}{}%
-\contentsline {subsection}{\numberline {8.4}Phân tích biểu thức (Expression Parsing)}{21}{}%
-\contentsline {subsection}{\numberline {8.5}Lập lịch Johnson}{22}{}%
-\contentsline {subsection}{\numberline {8.6}Fracturing Search ($k$-best)}{22}{}%
-\contentsline {subsection}{\numberline {8.7}Monte Carlo và Las Vegas}{22}{}%
-\contentsline {subsection}{\numberline {8.8}Lịch (Calendar)}{22}{}%
-\contentsline {subsection}{\numberline {8.9}Josephus}{22}{}%
-\contentsline {subsection}{\numberline {8.10}Kỹ thuật interactive}{22}{}%
-\contentsline {subsection}{\numberline {8.11}Giao tiếp hai lần chạy (Run-Twice)}{23}{}%
-\contentsline {subsection}{\numberline {8.12}Random, Bit Tricks, Bitset}{23}{}%
-\contentsline {subsection}{\numberline {8.13}Biến đổi bài toán (Transformations)}{23}{}%
-\contentsline {subsection}{\numberline {8.14}Phím tắt VS Code (Linux)}{24}{}%
-\contentsline {subsection}{\numberline {8.15}Checklist trước khi nộp}{24}{}%
+\contentsline {subsection}{\numberline {3.1}Lý thuyết cây}{10}{}%
+\contentsline {subsubsection}{\numberline {3.1.1}Dạng chuẩn, tâm và phân rã cây}{10}{}%
+\contentsline {subsection}{\numberline {3.2}Thuật toán cây}{10}{}%
+\contentsline {subsubsection}{\numberline {3.2.1}Tree Isomorphism}{10}{}%
+\contentsline {subsubsection}{\numberline {3.2.2}Centroid Decomposition}{11}{}%
+\contentsline {subsubsection}{\numberline {3.2.3}Heavy-Light Decomposition}{11}{}%
+\contentsline {section}{\numberline {4}Chuỗi}{11}{}%
+\contentsline {subsection}{\numberline {4.1}Lý thuyết chuỗi}{11}{}%
+\contentsline {subsubsection}{\numberline {4.1.1}Chiến lược giải bài chuỗi}{11}{}%
+\contentsline {subsubsection}{\numberline {4.1.2}Suffix Array: các hệ quả của LCP}{11}{}%
+\contentsline {subsubsection}{\numberline {4.1.3}Chồng chuỗi và wildcard}{11}{}%
+\contentsline {subsection}{\numberline {4.2}Thuật toán chuỗi}{11}{}%
+\contentsline {subsubsection}{\numberline {4.2.1}Rolling Hash (61-bit Mersenne)}{11}{}%
+\contentsline {subsubsection}{\numberline {4.2.2}KMP}{12}{}%
+\contentsline {subsubsection}{\numberline {4.2.3}Z-Algorithm}{12}{}%
+\contentsline {subsubsection}{\numberline {4.2.4}Aho Corasick}{12}{}%
+\contentsline {subsubsection}{\numberline {4.2.5}Suffix Array}{12}{}%
+\contentsline {subsubsection}{\numberline {4.2.6}Suffix Automaton}{12}{}%
+\contentsline {subsubsection}{\numberline {4.2.7}Lyndon Factorization}{12}{}%
+\contentsline {subsubsection}{\numberline {4.2.8}Manacher}{13}{}%
+\contentsline {subsubsection}{\numberline {4.2.9}Palindrome Tree}{13}{}%
+\contentsline {subsubsection}{\numberline {4.2.10}De Bruijn (FKM)}{13}{}%
+\contentsline {section}{\numberline {5}Quy hoạch động (DP)}{13}{}%
+\contentsline {subsection}{\numberline {5.1}Lý thuyết quy hoạch động}{13}{}%
+\contentsline {subsubsection}{\numberline {5.1.1}Tính Monge và tối ưu chia để trị}{13}{}%
+\contentsline {subsubsection}{\numberline {5.1.2}Phạt Lagrange và số nhóm tối ưu}{13}{}%
+\contentsline {subsubsection}{\numberline {5.1.3}Bitmask DP}{13}{}%
+\contentsline {subsubsection}{\numberline {5.1.4}Chặn miền trạng thái}{13}{}%
+\contentsline {subsubsection}{\numberline {5.1.5}DP trên hàm lồi và đường bao}{13}{}%
+\contentsline {subsection}{\numberline {5.2}Thuật toán quy hoạch động}{13}{}%
+\contentsline {subsubsection}{\numberline {5.2.1}Reroot DP}{13}{}%
+\contentsline {subsubsection}{\numberline {5.2.2}Divide-and-Conquer DP và bất đẳng thức tứ giác}{13}{}%
+\contentsline {subsubsection}{\numberline {5.2.3}Tối ưu DP 1D/1D}{14}{}%
+\contentsline {subsubsection}{\numberline {5.2.4}Alien DP}{14}{}%
+\contentsline {subsubsection}{\numberline {5.2.5}Convex Hull Trick}{14}{}%
+\contentsline {subsubsection}{\numberline {5.2.6}Slope Trick}{14}{}%
+\contentsline {subsubsection}{\numberline {5.2.7}SOS DP \& Subset Convolution}{14}{}%
+\contentsline {subsubsection}{\numberline {5.2.8}Tối ưu bằng monotonic queue}{14}{}%
+\contentsline {subsubsection}{\numberline {5.2.9}Expected Value Trick}{14}{}%
+\contentsline {section}{\numberline {6}Toán học}{15}{}%
+\contentsline {subsection}{\numberline {6.1}Lý thuyết toán học}{15}{}%
+\contentsline {subsubsection}{\numberline {6.1.1}Công thức số học}{15}{}%
+\contentsline {subsubsection}{\numberline {6.1.2}GCD, Bézout và đổi mốc}{15}{}%
+\contentsline {subsubsection}{\numberline {6.1.3}Hàm nhân tính và M\"obius Inversion}{15}{}%
+\contentsline {subsubsection}{\numberline {6.1.4}Công thức tổ hợp}{15}{}%
+\contentsline {subsubsection}{\numberline {6.1.5}Hàm sinh, cấp số và chuỗi Taylor}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.6}Nội suy đa thức: công thức và điều kiện}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.7}Công thức Formal Power Series (FPS)}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.8}Burnside Lemma \& P\'olya Theorem}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.9}Game: Invariant, Symmetric, Nim, DP}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.10}Xác suất và kỳ vọng}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.11}Đại số: đổi biến và biểu diễn}{16}{}%
+\contentsline {subsubsection}{\numberline {6.1.12}Điều kiện toàn cục và sai phân cục bộ}{16}{}%
+\contentsline {subsection}{\numberline {6.2}Thuật toán toán học}{16}{}%
+\contentsline {subsubsection}{\numberline {6.2.1}Like-Euclid Floor Sum và First Hit}{16}{}%
+\contentsline {subsubsection}{\numberline {6.2.2}Rabin-Miller}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.3}Sàng phân đoạn (Segmented Sieve)}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.4}Đếm nguyên tố (Prime Counting)}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.5}Pollard Rho}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.6}Primitive Root}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.7}Baby-step Giant-Step}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.8}Căn modulo (Tonelli-Shanks)}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.9}Extended GCD}{17}{}%
+\contentsline {subsubsection}{\numberline {6.2.10}Diophantine}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.11}Stern-Brocot Tree}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.12}Truy hồi tuyến tính (Berlekamp-Massey)}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.13}FWHT}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.14}Lagrange}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.15}NTT (Number Theoretic Transform)}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.16}FFT (Fast Fourier Transform)}{18}{}%
+\contentsline {subsubsection}{\numberline {6.2.17}Đại số tuyến tính (Gauss)}{19}{}%
+\contentsline {subsubsection}{\numberline {6.2.18}XOR Linear Basis}{19}{}%
+\contentsline {subsubsection}{\numberline {6.2.19}Bignum}{19}{}%
+\contentsline {section}{\numberline {7}Hình học}{19}{}%
+\contentsline {subsection}{\numberline {7.1}Lý thuyết hình học}{19}{}%
+\contentsline {subsubsection}{\numberline {7.1.1}Công thức hình học}{19}{}%
+\contentsline {subsubsection}{\numberline {7.1.2}Tính lồi, tổ hợp lồi và đường bao}{19}{}%
+\contentsline {subsubsection}{\numberline {7.1.3}Khoảng cách và trị tuyệt đối}{20}{}%
+\contentsline {subsection}{\numberline {7.2}Thuật toán hình học}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.1}Primitive Geometry}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.2}Convex Hull}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.3}Rotating Calipers}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.4}Minkowski Sum}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.5}Point in Convex Polygon}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.6}Line Hull Intersection}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.7}Polygon Raycast}{20}{}%
+\contentsline {subsubsection}{\numberline {7.2.8}Half-plane Intersection}{21}{}%
+\contentsline {subsubsection}{\numberline {7.2.9}Smallest Enclosing Circle}{21}{}%
+\contentsline {subsubsection}{\numberline {7.2.10}Circle Tangents}{21}{}%
+\contentsline {subsubsection}{\numberline {7.2.11}AREA}{21}{}%
+\contentsline {subsubsection}{\numberline {7.2.12}Manhattan MST}{21}{}%
+\contentsline {subsubsection}{\numberline {7.2.13}Planar Dual Graph}{21}{}%
+\contentsline {section}{\numberline {8}Tiện ích và kỹ thuật}{22}{}%
+\contentsline {subsection}{\numberline {8.1}Lý thuyết và kỹ thuật giải bài}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.1}Tìm hướng tiếp cận và chứng minh}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.2}Tìm kiếm, chia để trị và greedy}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.3}Đếm đóng góp và phân lớp}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.4}Invariant: nhận diện và kiểm tra}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.5}Monovariant: mỗi bước tiến gần hơn đến đích}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.6}Phép toán bit và bất biến cửa sổ}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.7}Majority: witness cục bộ}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.8}Monte Carlo và Las Vegas}{22}{}%
+\contentsline {subsubsection}{\numberline {8.1.9}Giao tiếp hai lần chạy (Run-Twice)}{22}{}%
+\contentsline {subsection}{\numberline {8.2}Thuật toán và công cụ}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.1}Template}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.2}Debugging}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.3}Script biên dịch và chạy}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.4}Phân tích biểu thức (Expression Parsing)}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.5}Lập lịch Johnson}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.6}Lịch (Calendar) \& Josephus}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.7}Kỹ thuật interactive}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.8}Random, Bit Tricks, Bitset}{24}{}%
+\contentsline {subsubsection}{\numberline {8.2.9}Chiến thuật thi đấu \& Checklist}{24}{}%
+\contentsline {subsubsection}{\numberline {8.2.10}Fracturing Search ($k$-best)}{24}{}%

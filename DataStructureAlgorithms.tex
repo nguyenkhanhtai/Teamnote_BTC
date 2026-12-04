@@ -1,0 +1,95 @@
+\Algorithm{Iterative Segment Tree}
+{Segment tree trên monoid có thứ tự: gán điểm, gộp đoạn, tìm biên; bản dual cộng đoạn/truy vấn điểm}
+{$\mathcal{O}(\log n)$ mỗi truy vấn/cập nhật, $\mathcal{O}(n)$ dựng}
+{compactcpp}{source/cpp/data_structure/iterative_segment_tree.cpp}
+
+
+\Algorithm{Sparse Segment Tree}
+{Segment tree động, chỉ cấp phát node khi cần}
+{$\mathcal{O}(\log n)$ mỗi truy vấn}
+{compactcpp}{source/cpp/data_structure/sparse_segment_tree.cpp}
+
+\Algorithm{Persistent Segment Tree}
+{Persistent segment tree: cập nhật điểm, truy vấn các phiên bản cũ}
+{$\mathcal{O}(\log n)$ mỗi truy vấn/cập nhật}
+{compactcpp}{source/cpp/data_structure/persistent_segment_tree.cpp}
+
+\Algorithm{Parallel Binary Search}
+{Binary search song song offline cho nhiều truy vấn đơn điệu}
+{$\mathcal{O}((N + Q) \log (\text{range}) \log N)$}
+{compactcpp}{source/cpp/data_structure/parallel_binary_search.cpp}
+
+\Algorithm{Wavelet Tree}
+{Wavelet tree: phần tử thứ $k$, tần suất và đếm giá trị trong $[L, R]$ trên đoạn}
+{$\mathcal{O}(\log (\text{alphabet}))$ mỗi truy vấn}
+{compactcpp}{source/cpp/data_structure/wavelet_tree.cpp}
+
+\Algorithm{Segment Tree Beat}
+{Segment Tree Beats: chmin/chmax, cộng và truy vấn tổng trên đoạn}
+{$\mathcal{O}((n+q)\log^2 n)$ khấu hao}
+{compactcpp}{source/cpp/data_structure/segment_tree_beats.cpp}
+
+\Algorithm{Kd Tree}
+{Cây $k$ chiều tĩnh: điểm gần nhất và truy vấn hộp đóng song song trục}
+{$O(n)$ mỗi truy vấn trong trường hợp xấu nhất; cắt tỉa không gian trên cây cân bằng}
+{compactcpp}{source/cpp/data_structure/kd_tree.cpp}
+
+\Algorithm{BIT2D}
+{Fenwick 2D: tổng hình chữ nhật và cập nhật điểm}
+{$\mathcal{O}(\log^2 n)$ mỗi truy vấn}
+{compactcpp}{source/cpp/data_structure/fenwick_2d.cpp}
+
+\Algorithm{Treap}
+{BST ngẫu nhiên: split/merge mảng và thao tác theo khóa ẩn}
+{$\mathcal{O}(\log n)$ kỳ vọng mỗi thao tác}
+{compactcpp}{source/cpp/data_structure/implicit_treap.cpp}
+
+\Algorithm{Splay Tree / Link - cut Tree}
+{Link-Cut Tree: truy vấn đường đi động, link, cut và đổi gốc trên rừng}
+{$\mathcal{O}(\log n)$ khấu hao mỗi thao tác}
+{compactcpp}{source/cpp/data_structure/link_cut_tree.cpp}
+
+\Algorithm{Trie}
+{Trie nhị phân multiset 64-bit: thêm, xóa, đếm, XOR lớn nhất}
+{$\mathcal{O}(\text{length})$ mỗi truy vấn}
+{compactcpp}{source/cpp/data_structure/binary_trie.cpp}
+
+\Algorithm{Lichao Tree}
+{Li Chao Tree: thêm đường thẳng online, truy vấn min/max}
+{$\mathcal{O}(\log n)$ mỗi truy vấn/thêm}
+{compactcpp}{source/cpp/data_structure/li_chao.cpp}
+
+\Algorithm{Line Container}
+{Convex hull của các đường thẳng động, hệ số góc và điểm truy vấn $x$ tùy ý}
+{$\mathcal{O}(\log n)$ khấu hao mỗi thao tác}
+{compactcpp}{source/cpp/data_structure/line_container.cpp}
+
+\Algorithm{Arpa Trick}
+{Truy vấn min/max đoạn offline bằng DSU}
+{$\mathcal{O}(n \alpha(n))$}
+{compactcpp}{source/cpp/data_structure/arpa_trick.cpp}
+
+\Algorithm{Chia căn (Square Root Decomposition)}
+{Chia căn: mảng chia block và thuật toán Mo theo thứ tự Hilbert}
+{$\mathcal{O}(n \sqrt{n})$}
+{compactcpp}{source/cpp/data_structure/block_array_mo.cpp}
+
+\Algorithm{Hash Map (SplitMix64)}
+{Hash map khóa không dấu, hash SplitMix64 với seed do người gọi chọn}
+{$\mathcal{O}(1)$ kỳ vọng mỗi lần tra cứu}
+{compactcpp}{source/cpp/data_structure/hash_map.cpp}
+
+\Algorithm{Erasable Priority Queue}
+{Priority queue max/min, xóa lazy phần tử tùy ý}
+{$\mathcal{O}(\log n)$ mỗi thao tác}
+{compactcpp}{source/cpp/data_structure/erasable_priority_queue.cpp}
+
+\Algorithm{Cấu trúc mở rộng (Binary Doubling)}
+{Kỹ thuật gộp block theo lũy thừa 2: thêm online cho cấu trúc tĩnh (Aho, CHT)}
+{$\mathcal{O}(A \log n)$ thêm khấu hao, với cấu trúc tĩnh dựng được trong $O(A)$}
+{compactcpp}{source/cpp/data_structure/expandable.cpp}
+
+\Algorithm{Interval Set}
+{Phân hoạch đoạn: gán đoạn, gộp các đoạn kề nhau cùng giá trị.}
+{$O((k+1)\log s)$ mỗi lần gán, $k$ đoạn bị xóa, $s$ đoạn đang lưu}
+{compactcpp}{source/cpp/data_structure/interval_set.cpp}

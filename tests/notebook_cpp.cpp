@@ -315,6 +315,20 @@ void test_math() {
     require(got==want);
     if (L==0) require(segmented_sieve(0,R,100000)==vector<int>(want.begin(),want.begin()+100000));
   }
+  for (int p=1;p<=40;++p) for (int a=0;a<p;++a) {
+    vector<int> first(p,-1);
+    for (int x=0;x<p;++x) if (first[a*x%p]<0) first[a*x%p]=x;
+    for (int l=0;l<p;++l) {
+      int want=-1;
+      for (int r=l;r<p;++r) {
+        if (first[r]>=0) want=want<0 ? first[r] : min(want,first[r]);
+        require(first_hit(a,p,l,r)==want);
+      }
+    }
+  }
+  require(first_hit(LLONG_MAX-1,LLONG_MAX,1,1)==LLONG_MAX-1);
+  require(first_hit(1,LLONG_MAX,LLONG_MAX-1,LLONG_MAX-1)==LLONG_MAX-1);
+  require(first_hit(LLONG_MAX,LLONG_MAX,1,1)==-1);
   for(int rep=0;rep<1000;++rep) {
     int n=rng()%50,m=1+rng()%50,a=rng()%100,b=rng()%100;
     int sum=0;

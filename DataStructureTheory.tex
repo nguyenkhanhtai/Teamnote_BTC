@@ -1,0 +1,38 @@
+\subsubsection{Mảng hiệu, prefix sum và phân hoạch theo ngưỡng}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 35
+\item \textbf{Range Add $\to$ mảng hiệu/Prefix Sum}: $A_i=\sum_{j=1}^iD_j$ ($D_i=A_i-A_{i-1}$); cộng đoạn $[l,r]\to$ hai cập nhật điểm trên $D$. Tổng tĩnh $\to S_r-S_{l-1}$.
+% Transformation 21
+\item \textbf{Chia theo ngưỡng ($\sqrt N$ Heavy/Light)}: Nhóm $\le B$: duyệt trực tiếp; $>B$: tối đa $N/B$ nhóm, cache riêng. Cân bằng chi phí theo $B$; khác kỹ thuật Mo.
+\end{itemize}
+
+\subsubsection{Lazy Segment Tree (lưu ý cài đặt)}
+Quy tắc lazy propagation, hợp thành tag (Affine, Range Set) và Tree Walk $O(\log n)$
+
+
+\begin{itemize}
+    \item \textbf{Quy tắc push/pull}: Gọi \texttt{push(id, l, r)} đầu \texttt{update}/\texttt{query}; gọi \texttt{pull(id)} (\texttt{st[id] = merge(st[2*id], st[2*id+1])}) sau khi cập nhật các con.
+    \item \textbf{Nhiều lazy tag}:
+    \begin{itemize}
+        \item \textbf{Affine ($x \mapsto a \cdot x + b$)}: Áp dụng tag mới $(c,d)$ sau $(a,b) \implies c(ax+b)+d = (ca)x + (cb+d)$. \\ Tag: \texttt{laz\_a = laz\_a * c; laz\_b = laz\_b * c + d;} \\ Node: \texttt{val = val * c + (r - l + 1) * d;}
+        \item \textbf{Range Set và Range Add}: Range Set ($x \leftarrow v$) ghi đè Range Add trước đó $\implies$ đặt lại \texttt{add = 0}.
+    \end{itemize}
+    \item \textbf{Tree Walk ($O(\log n)$)}: Nếu con trái thỏa ($\max \ge X$ hoặc tổng $\ge S$), đẩy lazy và đi trái; nếu không, điều chỉnh mục tiêu rồi đi phải.
+    \item \textbf{Giới hạn}: Cấp phát $4N$ khi đánh số từ 1 (\texttt{id << 1} và \texttt{id << 1 | 1}).
+\end{itemize}
+
+\subsubsection{Cartesian Tree}
+Cây nhị phân có thứ tự heap theo giá trị và thứ tự BST theo chỉ số
+
+
+\begin{itemize}
+    \item \textbf{Tính chất}: Min-heap theo giá trị ($val[\text{parent}] \le val[\text{child}]$) + duyệt in-order cho chỉ số mảng gốc ($1..n$). Gốc là giá trị nhỏ nhất. Cây con $u$ ứng với đoạn cực đại $[L_u, R_u]$ mà $A[u]$ là nhỏ nhất ($size(u) = R_u - L_u + 1$).
+    \item \textbf{$\mathcal{O}(n)$ Dựng bằng stack}: Giữ nhánh phải trong stack. Với $i = 1..n$: pop $u$ có $A[u] > A[i]$; node pop cuối thành $left[i] = u$; đỉnh còn lại có $right[\text{top}] = i$. Push $i$.
+    \item \textbf{Ứng dụng chính}:
+    \begin{itemize}
+        \item \textbf{RMQ $\iff$ LCA}: Giá trị nhỏ nhất trên đoạn $\min_{l \le k \le r} A[k] = A[\text{LCA}(l, r)]$.
+        \item \textbf{Hình chữ nhật lớn nhất trong histogram}: $\max_u (A[u] \cdot size(u))$.
+        \item \textbf{D\&C $\to$ Tree DP}: Chuyển D\&C trên mảng, chia tại phần tử nhỏ nhất, thành DP trên cây con.
+    \end{itemize}
+\end{itemize}

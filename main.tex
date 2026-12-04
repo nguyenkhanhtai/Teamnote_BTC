@@ -1,5 +1,5 @@
 \documentclass[landscape, 8pt, a4paper, oneside]{extarticle}
-\AtBeginDocument{\fontsize{8}{8}\selectfont}
+\AtBeginDocument{\fontsize{7.6}{7.6}\selectfont}
 
 \usepackage{teamnote}
 \usepackage{multicol}
@@ -45,8 +45,13 @@
     {\fontsize{10}{12} \bfseries \schoolname \par}
     {\fontsize{9}{11} \authorname \quad | \quad \today\par}
     \vspace{0.2cm}
-    \begin{multicols}{3}
+    \begin{multicols}{4}
         \raggedright
+        % Keep the complete topic index on one page at the existing font size.
+        \makeatletter
+        \renewcommand{\l@subsection}{\@dottedtocline{2}{.5em}{2em}}
+        \renewcommand{\l@subsubsection}{\@dottedtocline{3}{1.5em}{3.5em}}
+        \makeatother
         \tableofcontents
     \end{multicols}
 \end{titlepage}
@@ -72,106 +77,15 @@
 \input{Geometry.tex}
 
 \section{Tiện ích và kỹ thuật}
-
-\subsection{Template}
-\inputminted[]{cpp}{source/template/template.cpp}
-
-\subsection{Debugging}
-\inputminted[]{cpp}{source/template/debug.cpp}
-
-\subsection{Script biên dịch và chạy}
-Cần \texttt{g++} trong PATH (Windows: MinGW-w64). Truyền tên file nguồn; dừng nếu biên dịch lỗi.
-\inputminted[]{}{source/pseudocode/compile_scripts.txt}
-
-\subsection{Phân tích biểu thức (Expression Parsing)}
-\inputminted[]{cpp}{source/cpp/utility/expression.cpp}
-
-\subsection{Lập lịch Johnson}
-Lập lịch trên hai máy.
-\inputminted[]{cpp}{source/cpp/utility/johnson.cpp}
-
-\input{FracturingSearch.tex}
-
-\subsection{Monte Carlo và Las Vegas}
-\label{subsec:randomized}
-\begin{itemize}
-    \item \textcolor{blue}{\textbf{Monte Carlo}} (\textit{Thời gian cố định, xác suất lỗi $\le\epsilon$; lặp $k$ lần để giảm lỗi xuống $(1-p)^k$}):
-    \begin{itemize}
-        \item \textbf{Freivalds ($AB\stackrel{?}{=}C$)}: Kiểm tra $P=A(Bv)-Cv$ với $v\in\{0,1\}^N$ ngẫu nhiên trong $O(N^2)$. Nếu $AB\ne C$, $\Pr(P=0)\le1/2$. Lặp $k$ lần $\implies$ lỗi $\le2^{-k}$.
-        \item \textbf{Identity Testing / PIT (Schwartz-Zippel)}: Đa thức khác 0 bậc $d$, $P(x_1..x_n)$, tại $r\in S^n$ ngẫu nhiên có $\Pr(P(r)=0)\le d/|S|$. General matching: kiểm tra $\det(\text{Tutte Matrix})\ne0$ trong $O(V^3)$.
-        \item \textbf{Fingerprinting / Hashing}: Ánh xạ $v\mapsto r_v\in[0,2^{64}-1]$. Hash tập bằng $\bigoplus r_v$, multiset bằng $\sum cnt(v)r_v\pmod{2^{64}}$, dãy bằng rolling hash 61-bit. Xác suất va chạm $\le2^{-64}$.
-        \item \textbf{Color Coding ($k\le8$)}: Tìm đồ thị con/đường đi $k$ đỉnh bằng tô ngẫu nhiên $k$ màu. Xác suất mục tiêu đủ màu là $k!/k^k\ge e^{-k}$. DP trên màu mất $O(2^k(V+E))$. Lặp $O(e^k\ln(1/\epsilon))\approx300$ lần để lỗi $<10^{-6}$.
-    \end{itemize}
-    \item \textcolor{blue}{\textbf{Las Vegas}} (\textit{Luôn đúng, thời gian ngẫu nhiên, kỳ vọng $1/p$ lần thử}):
-    \begin{itemize}
-        \item \textbf{Tìm và kiểm chứng witness}: Nếu nghiệm có mật độ $\ge p$, chọn ứng viên ngẫu nhiên rồi kiểm tra trong $O(T)$ $\implies$ thời gian kỳ vọng $O(T/p)$. Ví dụ: chọn phần tử ngẫu nhiên để tìm majority $>n/2$ trong kỳ vọng $O(n)$ ($p>1/2\implies\le2$ lần thử); chọn cặp ngẫu nhiên tìm ước chung.
-        \item \textbf{Cấu trúc và chọn ngẫu nhiên}: Pivot QuickSelect (kỳ vọng $O(n)$), priority Treap ngẫu nhiên (chiều cao kỳ vọng $O(\log n)$), Pollard Rho (kỳ vọng $O(n^{1/4})$).
-    \end{itemize}
-\end{itemize}
-
-\subsection{Lịch (Calendar)}
-\inputminted[]{cpp}{source/cpp/utility/calendar.cpp}
-
-\subsection{Josephus}
-Đánh số từ 0, mỗi lần loại người thứ $k$: $f(1)=0$, $f(n)=(f(n-1)+k)\bmod n$. Duyệt kích thước $2,\ldots,n$: $O(n)$ thời gian, $O(1)$ bộ nhớ. Với $k=2$: $f(n)=2(n-2^{\lfloor\log_2 n\rfloor})$.
-
-\subsection{Kỹ thuật interactive}
-\inputminted[]{cpp}{source/cpp/utility/interactive.cpp}
-\begin{itemize}
-    \setlength{\itemsep}{0pt}
-    \setlength{\parsep}{0pt}
-    \item \textbf{Kiểm tra ba phía}: So sánh hai nhóm $A,B$ cùng kích thước; khi có một mục tiêu và baseline bằng nhau đã biết, trả lời xác định mục tiêu ở $A$, $B$ hoặc nhóm còn lại $C$.
-    \item \textbf{Gộp truy vấn}: Hỏi $\gcd(X,\prod p_i^{e_i})$ để khôi phục số mũ các nguyên tố đã chọn; tránh tràn tích. Suy ra nhóm cuối khi biết tổng.
-    \item \textbf{Chuẩn hóa}: Với $1\le x\le10^d$, tổng chữ số $S(x(10^d-1))=9d$; đưa trạng thái về $9d$, rồi cộng mục tiêu$-9d$.
-    \item \textbf{Top hai theo chi phí}: Xáo trộn phần tử còn lại; so với phần tử nhì trước phần tử nhất để ít truy vấn cực đại thật.
-    \item \textbf{Đỉnh cực đại/lan truyền}: Cache giá trị đã hỏi, giữ witness cho đỉnh còn khả thi. Dò mìn: số mìn còn lại $=0$ thì các ô chưa biết an toàn; bằng số ô chưa biết thì tất cả là mìn. Tiếp tục trừ các phương trình chồng nhau.
-\end{itemize}
-
-\subsection{Giao tiếp hai lần chạy (Run-Twice)}
-\textbf{Nhận diện}: Pha 1 gửi thông điệp giới hạn; Pha 2 dùng nó cùng dữ liệu riêng để suy ra đáp án. Phân biệt $S$ khả năng cần ít nhất $\lceil\log_2 S\rceil$ bit. Kiểm tra kênh có giữ thứ tự, mất dữ liệu hay đổi nhãn không.
-\begin{itemize}
-    \setlength{\itemsep}{0pt}
-    \setlength{\parsep}{0pt}
-    \item \textbf{Đóng gói}: $0\le x_i<b_i$, gửi $X=\sum_i x_i\prod_{j<i}b_j$; giải mã lần lượt $x_i=X\bmod b_i$, $X\gets\lfloor X/b_i\rfloor$. Ví dụ $(2,1,3)$, cơ số $(3,2,4)$ cho $X=23$. Cần $\prod b_i-1$ vừa miền truyền; \texttt{long long} chứa tối đa 39 chữ số hệ 3.
-    \item \textbf{Mất thứ tự}: Gửi $v_i=iB+x_i$ với $0\le x_i<B$, $0\le i<k$; lấy lại $i=\lfloor v_i/B\rfloor$, $x_i=v_i\bmod B$. Ví dụ $7,12,24$ với $B=10$ mã hóa $(7,2,4)$. Cần miền truyền chứa $kB-1$.
-    \item \textbf{Mất số, checksum nguyên vẹn}: Mất một số: XOR toàn bộ trước khi gửi, XOR tiếp phần còn lại để khôi phục. Mất hai số: gửi $A=\sum x_i$, $B=\sum x_i^2$; trừ phần còn lại được $s=u+v$, $q=u^2+v^2$. Lấy $d=\sqrt{2q-s^2}=|u-v|$, suy ra $(s\pm d)/2$, chưa biết thứ tự. Dùng số nguyên chính xác, \texttt{\_\_int128} nếu cần; không thay tổng bằng tổng modulo.
-    \item \textbf{Hoán vị}: $k$ phần tử phân biệt truyền $k!$ trạng thái, $0\le t<k!$. Hai pha biết cùng tập phần tử, sort làm chuẩn. Còn $m$ phần tử: chọn hạng $\lfloor t/(m-1)!\rfloor$ từ 0, xóa nó, cập nhật $t\gets t\bmod(m-1)!$. Giải mã cộng $c_m(m-1)!$, $c_m$ là số phần tử còn lại nhỏ hơn phần tử đang đọc. Ví dụ $a<b<c$: $bca$ truyền $1\cdot2!+1\cdot1!=3$.
-    \item \textbf{Lật một ô báo đích}: Bàn $2^r$ bit, chỉ số $0,\ldots,2^r-1$. Đặt $P=\bigoplus_{b_i=1}i$, lật ô $P\oplus T$; Pha 2 XOR chỉ số bit 1 được $T$. Ví dụ $P=5,T=3$: lật ô 6. Nếu $P=T$, lật ô 0. Cần được tự chọn ô lật và giữ nguyên chỉ số ở hai pha.
-\end{itemize}
-
-\subsection{Random, Bit Tricks, Bitset}
-\inputminted[]{cpp}{source/cpp/utility/bit_tricks.cpp}
-
+\subsection{Lý thuyết và kỹ thuật giải bài}
+\begin{NotebookTopics}
 \input{Transformations.tex}
+\end{NotebookTopics}
 
-\subsection{Phím tắt VS Code (Linux)}
-\textbf{Mặc định}; dấu phẩy: bấm hai tổ hợp lần lượt. \texttt{Ctrl+K, Ctrl+S}: tra/gán phím nếu keymap khác hoặc hệ điều hành chặn.
-\begin{itemize}
-    \setlength{\itemsep}{0pt}
-    \setlength{\parsep}{0pt}
-    \item \textbf{Nhiều con trỏ}: \texttt{Ctrl+D} chọn lần xuất hiện kế; \texttt{Ctrl+K, Ctrl+D} bỏ qua lần vừa chọn; \texttt{Ctrl+U} hoàn tác con trỏ; \texttt{Ctrl+Shift+L} chọn mọi lần xuất hiện của vùng chọn; \texttt{Esc} thoát.
-    \item \textbf{Đổi tên}: \texttt{F2} đổi tên symbol theo scope (cần hỗ trợ ngôn ngữ); \texttt{Ctrl+H} thay chuỗi trong file.
-    \item \textbf{Nhiều dòng}: \texttt{Alt+Click} thêm con trỏ; \texttt{Shift+Alt+I} thêm con trỏ cuối các dòng được chọn (ví dụ thêm dấu phẩy hàng loạt).
-    \item \textbf{Dòng}: \texttt{Alt+}$\uparrow/\downarrow$ chuyển dòng/khối; \texttt{Ctrl+Shift+K} xóa dòng. Không chọn gì: \texttt{Ctrl+C/X} copy/cắt dòng.
-    \item \textbf{Chèn / format}: \texttt{Ctrl+Enter} dòng mới dưới; \texttt{Ctrl+Shift+Enter} dòng mới trên; \texttt{Ctrl+/} comment dòng; \texttt{Ctrl+Shift+I} format file (cần formatter).
-    \item \textbf{Nhảy}: \texttt{Ctrl+G} tới dòng; \texttt{Ctrl+Shift+O} tìm symbol; \texttt{F12} tới định nghĩa; \texttt{Ctrl+Shift+\textbackslash} tới ngoặc khớp; \texttt{F8} lỗi/cảnh báo kế.
-    \item \textbf{File / lệnh}: \texttt{Ctrl+P} tìm file; \texttt{Ctrl+Tab} đổi file; \texttt{Ctrl+Shift+T} mở lại tab đóng; \texttt{Ctrl+Shift+P} tìm lệnh.
-    \item \textbf{Terminal}: \texttt{Ctrl+\textasciigrave} hiện/ẩn; \texttt{Ctrl+Shift+\textasciigrave} tạo mới; \texttt{Ctrl+Shift+C/V} copy/paste trong terminal.
-\end{itemize}
-\textit{Nguồn: VS Code, Keyboard shortcuts for Linux. Alt+Click bị chặn: đổi Multi Cursor Modifier.}
-
-\subsection{Checklist trước khi nộp}
-\begin{itemize}
-    \setlength{\itemsep}{0pt}
-    \setlength{\parsep}{0pt}
-    \item \textcolor{red}{\textbf{Đã đọc giới hạn và edge case ($N=0,1$, âm, mất liên thông)?}}
-    \item Đã reset/xóa trạng thái toàn cục giữa các test case?
-    \item Đúng giới hạn mảng, chỉ số từ 0 hay 1?
-    \item Có tràn số nguyên (dùng \texttt{long long}/\texttt{\_\_int128})?
-    \item Hàm thiếu \texttt{return} (Undefined Behavior)?
-    \item Độ chính xác số thực/so sánh epsilon (\texttt{eps = 1e-9})?
-    \item Có fast I/O (\texttt{cin.tie(NULL)}, \texttt{'\textbackslash n'} thay \texttt{endl})?
-\end{itemize}
+\subsection{Thuật toán và công cụ}
+\begin{NotebookTopics}
+\input{UtilityAlgorithms.tex}
+\end{NotebookTopics}
 
 \end{multicols}
 \end{document}

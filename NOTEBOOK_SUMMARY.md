@@ -46,22 +46,32 @@ LFAC2 transformation study (2026-10-07): [44 problem solutions and assessments](
 
 ## 2. Graph — `Graph.tex`
 
-### Network Flows & Matching
+### Theory — `GraphTheory.tex`
+- Matching and cover identities, Hall, König, Dilworth; degree sequences (Erdős–Gallai, Gale–Ryser).
+- Cayley, LGV, Matrix–Tree, and tree/forest topological-order counting, collected from Graph and Math.
+- Euler's planar formula moved from Geometry; Vizing's edge-coloring theorem.
+- Matroid definitions, rank, exchange, and common families.
+
+### Algorithms — `GraphAlgorithms.tex`
+- Separate implementations and construction methods, including matroid intersection (`Matroid.tex`), Havel–Hakimi, and MST counting.
+- `Graph.tex` includes the theory and algorithm subsections; individual topics use subsubsection headings. Graph modeling transformations, Geography-to-matching, offline deletions and swap components are attached to theory.
+
+#### Network Flows & Matching
 - **Min Cost Flow (Min-cost $k$-flow)** ($O(F m \log n)$): Minimum cost flow augmenting along shortest paths with potentials.
 - **MinCut - MaxFlow (Dinic)** ($O(EV^2)$ / $O(E\sqrt{V})$ on unit nets): Blocking flow construction with level graphs.
-- **Bipartite Matching (Hopcroft-Karp)** ($O(E\sqrt{V})$): Maximum matching, minimum vertex cover (König), maximum independent set, minimum path cover, maximum antichain (Dilworth), **Erdős–Gallai** & **Havel–Hakimi** (degree sequences), **Gale–Ryser** (bipartite degrees), Hall's Marriage Theorem.
+- **Bipartite Matching (Hopcroft-Karp)** ($O(E\sqrt{V})$): Maximum matching, minimum vertex cover (König), maximum independent set, minimum path cover, maximum antichain (Dilworth); theorem statements are in the theory subsection.
 - **Hungarian Algorithm** ($O(V^3)$): Minimum cost perfect matching on bipartite graphs.
 - **General Matching (Edmonds Blossom \& Tutte / Rabin-Vazirani)** ($O(V^3)$): Maximum matching via Blossom or randomized Tutte Matrix Rank ($\frac{1}{2}\text{rank}(T)$). **Rabin-Vazirani Reconstruction**: Invert $T \to A$, pick edge $(u,v)$ with $A_{u,v} \ne 0$, update $A$ in $O(V^2)$ via Schur complement. **Max $b$-Matching**: Split $i \to a_i$ slots, $e=(u,v) \to L_e - R_e$ + connections to slots (aux $|V'| \le 4M$).
 - **Gomory-Hu Tree** ($O(V \cdot \text{MaxFlow})$): Cut tree representing all-pairs max-flow and min-cut.
 
-### Connectivity & Graph Structure
+#### Connectivity & Graph Structure
 - **Biconnected Components (BCC)** ($O(V + E)$): Articulation points, bridges, block-cut trees.
 - **Strongly Connected Components (Tarjan SCC)** ($O(V + E)$): Condensation DAG of directed graphs.
 - **Functional Cycle (Floyd Tortoise & Hare)** ($O(\text{dist} + \text{len})$): Cycle detection in functional graphs $f(x)$.
 - **Offline Deletion (DSU with Rollback)** ($O(q \log q \log n)$): Segment tree over time for dynamic connectivity.
 - **2-SAT** ($O(n + m)$): Boolean satisfiability via SCC on implication graph.
 - **Eulerian Path (Hierholzer)** ($O(m)$): Construct Eulerian trails on directed/undirected graphs.
-- **Vizing's Theorem** ($O(n^2)$): Edge coloring with at most $\Delta + 1$ colors.
+- **Vizing Edge Coloring** ($O(nm)$ time, $O(n^2)$ space): Edge coloring with at most $\Delta + 1$ colors.
 - **Online Bipartite Checking** ($O(\alpha(n))$): Dynamic 2-coloring maintenance via parity DSU.
 - **Dominator Tree (Lengauer-Tarjan)** ($O(m \log n)$): Immediate dominator tree on directed flowgraphs.
 - **Prufer Sequence** ($O(n \log n)$): Bijection between labeled trees and sequences of length $n-2$.
@@ -134,11 +144,13 @@ LFAC2 transformation study (2026-10-07): [44 problem solutions and assessments](
 - **Extended Euler Totient Power Reduction**: $a^b \equiv a^{(b \bmod \phi(m)) + \phi(m)} \pmod m$ for $b \ge \phi(m)$ ($\forall a, m$).
 - **Floor Division Trick**: Traverse $O(\sqrt{n})$ distinct values of $\lfloor n/i \rfloor$ via `r = n / (n / l)`.
 - **Like-Euclid `floor_sum`** ($O(\log m)$): Compute $\sum_{i=0}^{n-1} \lfloor \frac{ai+b}{m} \rfloor$ via coordinate rotation.
+- **`first_hit(a,p,l,r)`** ($O(\log p)$): Smallest $x\ge0$ with $l\le ax\bmod p\le r$, or $-1$ if none; Euclidean recursion with reflection to halve the modulus. Requires $a\ge0$, $p>0$, $0\le l\le r<p$; included beside `floor_sum`.
 - **Legendre's Formula (de Polignac)**: $v_p(n!) = \sum \lfloor \frac{n}{p^k} \rfloor = \frac{n - S_p(n)}{p - 1}$.
 - **Wilson's Theorem**: $(p-1)! \equiv -1 \pmod p \iff p$ prime.
-- **Frobenius Coin Problem (Chicken McNugget)**: Max non-representable $ax + by$ ($x, y \ge 0$) is $ab - a - b$; total non-representable count is $\frac{(a-1)(b-1)}{2}$.
+- **Chicken McNugget Theorem (Frobenius Coin)**: For coprime integers $a,b>1$ and unlimited coins, the largest non-representable $ax+by$ ($x,y\in\mathbb Z_{\ge0}$) is $g=ab-a-b$; all $n\ge g+1=(a-1)(b-1)$ are representable, with exactly $\frac{(a-1)(b-1)}{2}$ missing nonnegative integers. Includes the $(3,5)$ example, denomination 1, and gcd reduction.
 - **Primality & Factorization**: Deterministic Miller-Rabin ($n < 2^{63}$, signed `int` with the notebook macro), Segmented Sieve (bitset blocks, returns up to k primes), Prime Counting (Meissel-Lehmer $O(N^{2/3})$), Pollard's Rho with Brent cycle finding ($O(\sqrt[4]{n} \log n)$).
 - **Modular Inverses & Equations**: Extended GCD, Diophantine equations, Primitive Root, Discrete Log (Baby-step Giant-step), Modular Square Root (Tonelli-Shanks), Stern-Brocot Tree.
+- **Distinct kth Powers Modulo N**: Counts all residues including zero for $k\ge1$. CRT gives $R_k(N)=\prod_i R_k(p_i^{e_i})$; $R_k(p^e)=1+\sum_{t=0}^{\lfloor(e-1)/k\rfloor}U_k(p^{e-kt})$. Includes unit-group formulas for odd primes and powers of 2, the prime-modulus shortcut, valuation explanation, and $R_2(9)=4$.
 
 ### Multiplicative Functions & Möbius Inversion
 - **Dirichlet Convolution & Möbius Inversion**: $(f * g)(n) = \sum_{d \mid n} f(d) g(n/d)$, $f = g * 1 \iff g = f * \mu$.
@@ -157,7 +169,7 @@ LFAC2 transformation study (2026-10-07): [44 problem solutions and assessments](
 - **Stars and Bars, Derangements** ($D_n = n D_{n-1} + (-1)^n \approx [n! / e]$).
 - **Catalan Numbers** ($C_n = \frac{1}{n+1}\binom{2n}{n}$), **André's Reflection Principle**, **Balloting Theorem**.
 - **Stirling Numbers (1st & 2nd Kind)**, **Principle of Inclusion-Exclusion (PIE)**, **Lucas' Theorem**.
-- **Cayley's Tree Formula** ($n^{n-2}$ labeled trees), **Matrix Tree Theorem** ($\det(L_i)$), **Lindström-Gessel-Viennot (LGV) Lemma** ($\det(M)$).
+- Tree and path counting theorems (Cayley, Matrix–Tree, LGV) are collected in `GraphTheory.tex`.
 
 ### Polynomials & Transforms
 - **Generating Functions (OGF/EGF)**, **Taylor Expansions**, **Simpson's Rule**.
@@ -200,7 +212,7 @@ LFAC2 transformation study (2026-10-07): [44 problem solutions and assessments](
 - **Circle Tangents**: Up to 4 common tangent lines between 2 circles.
 - **Circle-Circle Intersection**, **Apollonius Circle** ($\frac{PA}{PB} = k$), circumradius $R = \frac{abc}{4S}$, inradius $r = \frac{S}{p}$.
 - **Pick's Theorem**: $S = I + \frac{B}{2} - 1 \implies I = S - \frac{B}{2} + 1$.
-- **Euler's Planar Formula**: $V - E + F = 1 + C$ ($V - E + F = 2$ for connected planar graphs).
+- Euler's planar formula is collected in `GraphTheory.tex`.
 - **Heron's Formula, Stewart's Theorem, Ptolemy's Theorem** ($AC \cdot BD = AB \cdot CD + BC \cdot AD$).
 - **Brahmagupta's Formula** (cyclic quad) & **Bretschneider's Formula** (general quad).
 - **Descartes' Theorem** (4 mutually tangent circles: $(\sum k_i)^2 = 2 \sum k_i^2$).
@@ -231,40 +243,24 @@ LFAC2 transformation study (2026-10-07): [44 problem solutions and assessments](
 - `Calendar`, `Josephus Problem`, `Bit Tricks & Bitset`, `Enum & Bitmask Flags`.
 - `Run-Twice Communication`: Information bounds, mixed-radix packing, indexed packets under reordering, checksums for one or two missing values, permutation encoding/decoding, and the one-flip coin-board XOR construction; includes conditions and small examples.
 
-### Transformations (Approaches as Problem-Solving Transforms)
+### Transformations attached to theory
 
-- **Target Equation → Two Pointers**: Fix other variables. For `f(i,j)` increasing in `i` and decreasing in `j`, advance `i` when below the target and `j` when above it; moving the other pointer would only worsen the mismatch. Example: extending a numerator product versus a denominator product.
+The original 58 review IDs are retained as `% Transformation NN` comments beside their destination text. Mixed entries are split by subject; no review ID was dropped. `Transformations.tex` now contains only general problem-solving theory. Each numbered chapter has separate theory and algorithm subsections, with named topics beneath them.
 
-- **Random Process → Linear System**: Expected cost to reach a goal; condition on the first move. DAG → DP; cycles → `(I-Q)E=b` on nonterminal states, solve by Gauss when expectation is finite.
-- **When Stuck**: Re-read statement! Formulate small cases ($N \le 6$) to find patterns/invariants; deduce complexity ($N \le 20 \to 2^N, 500 \to N^3, 5000 \to N^2, 2\cdot 10^5 \to N \log N$).
-1. **Optimization $\to$ Decision (Binary Search)**: If predicate $P(X)$ is monotonic, binary search over $X$ to solve decision/feasibility instead of directly finding the optimum.
-2. **Global Permutation $\to$ Local Swap (Greedy Exchange Argument)**: Invert global sorting: swapping $(i, j) \to (j, i)$ strictly improves the objective $\iff f(i, j) < f(j, i)$.
-3. **Constraints $\to$ Graph / Network Flow / Cut**: 2-SAT, difference constraints ($x_j - x_i \le w$), Project Selection (Min-Cut), Hall's Marriage, Dilworth (DAG path cover $=$ $|V| - \text{MaxMatching}$).
-4. **Algebraic / Cost Function $\to$ Geometry / Convexity**: Upper/lower envelopes, Convex Hull, Slope Trick, Minkowski sum, CHT.
-5. **Global Range $\to$ Divide \& Conquer**: Split $[l, r] \to [l, m]$ and $[m+1, r]$ + cross contributions (CDQ D\&C, D\&C DP).
-6. **Offline Deletions $\to$ Incremental Additions (Time Reversal)**: Invert query timeline $Q \to 1$ to turn edge deletions into DSU additions. In game theory / DP, work backward from target/terminal state.
-7. **Search Space Split (Meet-in-the-Middle)**: Split $N = N/2 + N/2$, reducing $2^N \to 2^{N/2}$ via hash table / two pointers.
-8. **Exact $(= k) \to$ Lagrange Penalty $(\ge k)$**: Alien's Trick (WQS Binary Search) relaxes exact $k$-item constraint on convex DP; Binomial Inversion / PIE converts exact $k$ to $\ge k$.
-9. **Total Evaluation $\to$ Element Contribution (Fubini)**: Invert perspective: instead of evaluating $f(S)$ per subset/permutation, sum the contribution of each element/edge/pair $(u, v)$ over all valid states.
-10. **Threshold Partitioning ($\sqrt{N}$ Heavy/Light)**: Elements $\le B$ updated statically/cached; elements $> B$ (at most $N/B$) processed dynamically (Mo's algorithm, heavy/light trees).
-11. **Last Upgrade $\to$ State Bound**: Remove the last upgrade and replan the tail if replacement cost is at most its price. For $L\le N$, $k>\lceil\sqrt N\rceil$, reducing capacity from $k$ to $k-1$ adds at most one unit-cost stop; upgrades costing at least one can be discarded.
-    **Quotient Grouping**: $\lfloor N/k\rfloor$ has $O(\sqrt N)$ values; equal-quotient range starting at $l\le N$ ends at $r=\lfloor N/\lfloor N/l\rfloor\rfloor$, then continue at $r+1$.
-12. **Exact Count $\to$ Complementary / PIE**: Count valid states via $\text{Total} - \text{Invalid}$, Stars \& Bars, PIE, or Generating Functions.
-13. **Impartial Game $\to$ Nim Sum**: Transform impartial games on DAGs into XOR sum of Sprague-Grundy values ($SG(u) = \text{mex}\{SG(v)\}$).
-14. **General Complex Case $\to$ Simplified Special Case**: Solve easier restrictions first ($A_i \in \{0, 1\}$, trees, small $N \le 6$) to reveal invariants before generalizing.
-15. **Exhaustive Search $\to$ Branch and Bound**: Transform brute force into pruned DFS by bounding potential branch answers with admissible heuristics.
-16. **Manhattan $\leftrightarrow$ Chebyshev Transform ($45^\circ$ Rotation)**: $(x, y) \mapsto (x + y, x - y) \implies |x_1 - x_2| + |y_1 - y_2| = \max(|x'_1 - x'_2|, |y'_1 - y'_2|)$. Decouples 2D distances into independent 1D axes!
-17. **Max/Min \& Absolute Value Decomposition**: $\max(A, B) = \frac{A + B + |A - B|}{2}$, $\min(A, B) = \frac{A + B - |A - B|}{2}$; $|x - a| = \max(x - a, a - x)$. To minimize $\sum |x - a_i| + |y - b_i|$, split by 4 sign combinations $(\pm x \pm y)$.
-18. **Threshold / Layer Counting (Fubini)**: $\sum_{i=1}^n A_i = \sum_{v=1}^{\max A} \text{count}(A_i \ge v)$ (Summing values $\longleftrightarrow$ Counting elements $\ge v$).
-19. **Range Add $\to$ Difference Array / Prefix Sums**: $A_i = \sum_{j=1}^i D_j$ ($D_i = A_i - A_{i-1}$); Range add $[l, r] \to 2$ point updates on $D$. Prefix sums decouple static range sums into $S_r - S_{l-1}$.
-20. **Range / All-Pairs $\to$ Adjacent Condition**: $\min_{i \ne j} |A_i - A_j| = \min_i (A_{i+1} - A_i)$ after sort; $A_j - A_i \ge (j-i)D \iff A'_{i+1} \ge A'_i$ ($A'_i = A_i - iD$); Majority ($> 50\%$) subsegment $\ge 2$ always contains length 2 ($x, x$) or 3 ($x, y, x$) witness.
-21. **Product to Sum**: $ab = \binom{a + b}{2} - \binom{a}{2} - \binom{b}{2}$; $\prod A_i \to \sum \log A_i$ (or log-probabilities).
-22. **Bitwise Identities**: $A + B = (A \oplus B) + 2(A \text{ AND } B) = (A \text{ OR } B) + (A \text{ AND } B)$; $A \oplus B = (A \text{ OR } B) - (A \text{ AND } B)$; Adjacent bit flips: $\sum_{i=1}^n \text{popcount}((i-1) \oplus i) = 2n - \text{popcount}(n)$.
-23. **Multiset / Permutation $\to$ XOR Hashing**: Assign random 64-bit $r_v$ to value $v$. Subarray $A[l..r]$ is permutation of $1..k \iff \bigoplus_{i=l}^r r_{A[i]} == \bigoplus_{i=1}^k r_i$.
-24. **Grid Path Blocking $\longleftrightarrow$ Dual Cut**: Blocking 4-dir path $(1, 1) \to (n, n)$ on grid is dual to finding an 8-dir connected barrier from left/bottom to top/right (or Min-Cut).
-25. **Color Coding ($k \le 5$)**: Randomly color $N$ vertices with $k$ colors. Prob optimal $k$ items get $k$ distinct colors is $k! / k^k$. Repeat $O(k^k / k!) \approx 300$ times for error $< \epsilon$.
-26. **Dirichlet / Pigeonhole (4-Sum $a_x + a_y = a_z + a_w$)**: When $N > \sqrt{2 \max A}$, 2 pairs with equal sums always exist since $\binom{N}{2} > 2\max A$. Find in $O(N^2)$ by hashing pairs.
-27. **Boyer-Moore Majority Vote**: Find majority element ($> n/2$ occurrences) in $O(n)$ time and $O(1)$ space with a single counter. Sperner's antichain max size: $\binom{n}{\lfloor n/2 \rfloor}$.
+| Destination | Original review IDs | Source |
+| --- | --- | --- |
+| Data structures: prefix/difference arrays, heavy/light thresholds | 21, 35 | `DataStructureTheory.tex` |
+| Graph: matching, constraint modeling, offline connectivity, swap components | 11, 17 (DSU), 26, 47 | `GraphTheory.tex` |
+| Strings: overlapping patterns and wildcards | 56 | `StringTheory.tex` |
+| DP: Lagrange penalty, convex envelopes, state bounds | 12 (CHT/Slope Trick), 19 (WQS), 22 | `DPTheory.tex` |
+| Math: arithmetic, combinatorics, generating functions, games, algebra | 14, 17 (game), 19 (PIE), 23–25, 32–34, 37 (adjacent conditions), 38, 41, 43, 46, 49, 57, 58 | `MathTheory.tex` |
+| Geometry: convex combinations, Jensen, metrics, absolute values | 12 (geometry), 13, 15, 29, 30 | `GeometryTheory.tex` |
+| General methods: search, greedy, contributions, invariants, monovariants, bits, randomness, majority witness | 1–10, 16, 18, 20, 27, 28, 31, 36, 37 (majority), 39, 40, 44, 45, 48, 50–55 | `Transformations.tex` |
+| Utility algorithms: Boyer–Moore majority vote | 42 | `UtilityAlgorithms.tex` |
+
+Tree theory groups the structural guarantees for canonical labels, centroid decomposition and HLD, with cross-references to tree counting and topological-order formulas in Graph theory. `TreeAlgorithms.tex` retains the three implementations.
+
+Formula-only Math and Geometry topics, string taxonomy/LCP identities, DP Monge/Lagrange conditions, and data-structure conceptual notes now precede their implementations. Every external code/listing reference is retained (103 occurrences); C++ source files are unchanged.
 
 ### VS Code Keyboard Shortcuts (Linux)
 - Multi-cursor editing, symbol rename, line operations, formatting, navigation, file switching, and terminal shortcuts. Defaults checked against https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf; includes keymap lookup and OS-conflict notes.
@@ -306,3 +302,7 @@ Transformation ownership correction: restored all 34 entries from the original r
 
 Page budget: restored the Calendar listing in the PDF. Condensed Run-Twice without changing font sizes; replaced the C++ coding tips with VS Code Linux shortcuts.
 Josephus in the PDF now keeps the linear recurrence and the k=2 formula; the full fast implementation remains in source/cpp/utility/josephus.cpp.
+
+Graph theory organization: explicit subtopics for bipartite matching/cover, DAG path cover/antichains/topological orders, degree sequences, spanning-tree/path counting, planar graphs, edge coloring, and matroid independence. Theory and algorithms remain separate.
+
+Chapter/theory reorganization validation: rebuilt `main.pdf` has 25 physical pages including the one-page title/contents. The complete topic index uses four columns at the existing font size; body remains three columns. All 58 review IDs and all 103 external listing references are preserved; all cross-references resolve. No C++ implementation changes.

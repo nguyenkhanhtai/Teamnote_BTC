@@ -1,0 +1,136 @@
+\subsubsection{Đồ thị hai phía: matching và cover}
+\label{graph:matching-theory}
+Các kết quả dưới đây áp dụng cho đồ thị hai phía; matching và cover đều xét kích thước tối ưu.
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Định lý K\H{o}nig}: $\text{Max Matching} = \text{Min Vertex Cover}$.
+    \item \textbf{Max Independent Set}: $|V| - \text{Min Vertex Cover} = |V| - \text{Max Matching}$.
+    \item \textbf{Min Edge Cover} (không có đỉnh cô lập): $|V| - \text{Max Matching}$.
+    \item \textbf{Định lý Hall}: Đồ thị hai phía $(X,Y)$ có matching phủ hết $X \iff \forall S \subseteq X, |N(S)| \ge |S|$.
+    \item \textbf{Kích thước maximum matching qua Hall}: $|X| - \max_{S \subseteq X} (|S| - |N(S)|)$.
+\end{itemize}
+
+
+\noindent\textbf{Biến đổi áp dụng:}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 26
+\item \textbf{Undirected Vertex Geography $\to$ Matching}: Quân bắt đầu tại $s$; hai người luân phiên đi tới hàng xóm chưa thăm, xóa đỉnh vừa rời. Người đầu thắng iff $s$ thuộc mọi maximum matching của $G$, tương đương $\nu(G)>\nu(G-s)$.
+\end{itemize}
+
+\subsubsection{DAG: path cover, antichain và topo}
+\label{graph:dag-theory}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Path cover nhỏ nhất trên DAG}:
+    \begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+        \item \textit{Không chung đỉnh}: Tách $u \to u_{out}, u_{in}$; dựng matching hai phía $u_{out} \to v_{in}$ cho cạnh $u \to v$. Kết quả: $|V| - \text{Max Matching}$.
+        \item \textit{Tổng quát (được chung đỉnh)}: Tính transitive closure (Floyd-Warshall/reachability), rồi giải path cover không chung đỉnh.
+    \end{itemize}
+    \item \textbf{Định lý Dilworth}: Trong poset hữu hạn (reachability trên DAG), kích thước \textbf{maximum antichain} (tập lớn nhất gồm các đỉnh không đến được nhau) bằng \textbf{minimum chain cover} (path cover trên transitive closure).
+    \item \textbf{Đếm thứ tự topo trên cây/rừng}: Cạnh hướng cha $\to$ con: số thứ tự topo là $\displaystyle \frac{n!}{\prod_v sz(v)}$, với $sz(v)$ là kích thước subtree kể cả $v$. Ghép các thứ tự con bằng multinomial; đảo toàn bộ cạnh vẫn cùng số cách. Không áp dụng cho DAG tổng quát.
+\end{itemize}
+
+\subsubsection{Dãy bậc: đồ thị đơn và hai phía}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Erd\H{o}s--Gallai}: $n-1\ge d_1\ge\dots\ge d_n\ge0$ là dãy bậc đồ thị đơn vô hướng iff $\sum d_i$ chẵn và $\sum_{i=1}^{k}d_i\le k(k-1)+\sum_{i=k+1}^{n}\min(d_i,k)$ ($\forall 1\le k\le n$).
+    \item \textbf{Gale--Ryser}: Hai dãy nguyên không âm $a_1\ge\cdots\ge a_n$, $b_1,\dots,b_m$ là bậc hai phía của đồ thị đơn iff $\sum a_i=\sum b_j$ và $\sum_{i=1}^{k}a_i\le\sum_{j=1}^{m}\min(b_j,k)$ với mọi $1\le k\le n$. Dùng cho ma trận $0/1$ có tổng hàng/cột cho trước.
+\end{itemize}
+
+\subsubsection{Đếm cây khung và đường đi}
+\label{graph:counting-theory}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Dãy Pr\"ufer \& Cayley}: Song ánh cây có nhãn $n$ đỉnh $\leftrightarrow$ dãy dài $n-2$ trên $\{1..n\}$ ($n^{n-2}$ cây; rừng $k$ gốc cho trước: $k n^{n-k-1}$). Đỉnh $u$ xuất hiện $\deg(u)-1$ lần $\implies$ số cây bậc $(d_i)$ là $\frac{(n-2)!}{\prod(d_i-1)!}$; nối $k$ thành phần cỡ $s_i$ ($\sum s_i=n$) thành cây: $n^{k-2}\prod s_i$. \textbf{Mã hóa}: lặp $n-2$ lần xóa lá nhỏ nhất, ghi đỉnh kề. \textbf{Giải mã}: $\deg[u]=\text{cnt}[u]+1$; mỗi $v$ trong dãy nối lá bậc 1 nhỏ nhất với $v$, giảm bậc cả hai; cuối cùng nối 2 đỉnh bậc 1 còn lại.
+    \item \textbf{LGV (Lindstr\"om--Gessel--Viennot)}: Trên DAG, đặt $M_{ij}$ là số đường đi $A_i\to B_j$. Khi đó $\det M=\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)N_\sigma$, với $N_\sigma$ đếm các bộ đường đi đôi một không chung đỉnh, nối $A_i\to B_{\sigma(i)}$. Nếu mọi phép ghép khác đồng nhất đều buộc giao nhau, $\det M$ chính là số bộ nối $A_i\to B_i$. Nhận biết: nhiều đường đi đơn điệu trên lưới, không chung đỉnh; mỗi $M_{ij}=\binom{\Delta x+\Delta y}{\Delta x}$ nếu $\Delta x,\Delta y\ge0$, ngược lại $0$. Các bộ giao nhau triệt tiêu bằng cách đổi đuôi sau điểm giao, làm đổi dấu hoán vị.
+    \item \textbf{Matrix--Tree (Kirchhoff)}: Đồ thị vô hướng có Laplacian $L_{ii}=\deg(i)$, $L_{ij}=-m_{ij}$ ($i\ne j$), với $m_{ij}$ là số cạnh nối $i,j$. Xóa hàng và cột cùng chỉ số $r$ được $L^{(r)}$; số cây khung $\tau(G)=\det L^{(r)}$, với mọi $r$. Đồ thị không liên thông cho $0$; một đỉnh cho $1$. Giữ cạnh song song, bỏ self-loop. Tính modulo nguyên tố bằng \texttt{determinant\_mod}.
+\end{itemize}
+
+\subsubsection{Đồ thị phẳng: công thức Euler}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Công thức Euler cho đồ thị phẳng}: $V-E+F=1+C$, với $C$ là số thành phần liên thông, $F$ kể cả mặt ngoài.
+\end{itemize}
+
+\subsubsection{Tô màu đỉnh và cạnh (Graph Coloring)}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Tô màu đỉnh ($\chi(G)$)}: \textbf{Brooks}: liên thông $\implies \chi(G)\le\Delta$ (trừ $K_n$ và chu trình lẻ $C_{2k+1}$ cần $\Delta+1$). Đồ thị phẳng: $\chi(G)\le4$. \textbf{Tính $\chi(G)$ trong $O(N\cdot2^N)$}: SOS DP tính \texttt{ind[m]} = số Independent Set $\subseteq m$; tô được bằng $k$ màu $\iff \sum_m (-1)^{N-|m|}\texttt{ind}[m]^k\ne0$. \textbf{Stanley}: số cách định hướng thành DAG $= (-1)^N P_G(-1)$.
+    \item \textbf{Tô màu cạnh ($\chi'(G)$)}: \textbf{K\H{o}nig} (đồ thị hai phía, kể cả cạnh song song): đúng $\Delta$ màu (dựng $O(VE)$ bằng Kempe chain). \textbf{Vizing} (đồ thị đơn): tối đa $\Delta+1$ màu.
+\end{itemize}
+
+% Reference: https://math.mit.edu/~goemans/18453S17/matroid-intersect-notes.pdf
+\subsubsection{Matroid: cấu trúc độc lập và các loại}
+Ví dụ: chọn cạnh không tạo cycle là \textbf{graphic matroid}; thêm quota mỗi màu là giao với \textbf{partition matroid}. Một matroid dùng greedy; hai matroid cần trao đổi cả chuỗi phần tử.
+
+\textbf{Định nghĩa}: $M=(E,\mathcal I)$, $\mathcal I$ là các tập independent:
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item $\varnothing\in\mathcal I$; $A\in\mathcal I, B\subseteq A\Rightarrow B\in\mathcal I$.
+    \item \textbf{Exchange}: $A,B\in\mathcal I, |A|<|B|\Rightarrow\exists x\in B\setminus A: A+x\in\mathcal I$.
+\end{itemize}
+\textbf{Rank} $r(X)=\max_{S\subseteq X,S\in\mathcal I}|S|$; \textbf{basis}: independent tối đại, luôn có $r(E)$ phần tử. \textbf{Circuit}: tập dependent tối tiểu. Greedy xét trọng số giảm dần, thêm nếu còn independent, cho maximum-weight basis; nếu không buộc đủ rank thì bỏ trọng số âm.
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Uniform}: $|S|\le k$.
+    \item \textbf{Partition}: $E$ chia nhóm rời nhau $E_i$, $|S\cap E_i|\le c_i$. Oracle: đếm quota.
+    \item \textbf{Graphic}: $E$ là cạnh, $S$ là forest. Oracle: DSU; circuit là cycle.
+    \item \textbf{Linear}: $E$ là vector trên cùng field, $S$ độc lập tuyến tính. Oracle: Gauss / XOR basis trên $\mathbb F_2$.
+    \item \textbf{Laminar}: quota $|S\cap A|\le c_A$, các $A$ đôi một lồng nhau hoặc rời nhau. Ví dụ quota trên mọi prefix.
+    \item \textbf{Transversal}: $E$ là phía trái của bipartite graph; $S$ ghép được vào các đỉnh phải khác nhau. Oracle: matching phủ $S$.
+\end{itemize}
+\textbf{Cue}: xóa phần tử vẫn hợp lệ chưa đủ; phải có exchange. Các \emph{tập cạnh matching} không là matroid: trên path ba cạnh, matching gồm cạnh giữa không thêm được cạnh nào từ matching gồm hai cạnh ngoài.
+
+
+\subsubsection{Mô hình hóa: ràng buộc, luồng và đồ thị kéo theo}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 11 (2-SAT)
+\item \textbf{Ràng buộc $\to$ 2-SAT}: Biểu diễn mệnh đề bằng đồ thị kéo theo; kiểm tra các cặp biến/phủ định qua SCC.
+% Transformation 11 (difference constraints)
+\item \textbf{Ràng buộc hiệu $\to$ đường đi ngắn nhất}: $x_j-x_i\le w$ thành cạnh $i\to j$ trọng số $w$.
+% Transformation 11 (flow)
+\item \textbf{Chọn có phụ thuộc $\to$ min-cut}: Project Selection/maximum-weight closure; chọn $u$ buộc chọn $v$ thành cạnh capacity vô hạn.
+% Transformation 11 (matching)
+\item \textbf{Phủ và thứ tự bộ phận $\to$ matching}: Hall kiểm tra ghép phủ một phía; Dilworth dùng matching trên transitive closure của DAG, path cover nhỏ nhất bằng $|V|-\nu$.
+\end{itemize}
+
+\subsubsection{Liên thông động và các phép hoán đổi}
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+% Transformation 17 (DSU)
+\item \textbf{Xóa offline $\to$ thêm (đảo thời gian)}: Đảo thứ tự truy vấn $Q\to1$ để đổi xóa cạnh thành thêm cạnh bằng DSU.
+% Transformation 47
+\item \textbf{Hoán đổi $\to$ nhóm vị trí / cặp đối xứng}: Swap từng cặp vị trí: cạnh là swap được phép, độc lập trạng thái $\to$ so multiset mỗi component. Swap cách $k\to$ modulo $k$; nhiều bước nhảy thử gcd, kiểm tra biên. Swap nguyên khối prefix/suffix cùng độ dài $l$, $2l\le n$, giữ thứ tự trong khối $\to$ các cặp đối xứng $(a_i,a_{n+1-i})$ chỉ đổi chỗ/đảo hướng: so multiset các cặp $(\min,\max)$, giữ phần tử giữa nếu $n$ lẻ. Điều kiện đủ khi mọi $1\le l\le\lfloor n/2\rfloor$ được phép (đảo thứ tự $l$ cặp đầu và đảo hướng từng cặp); chỉ cho vài $l$ thì chưa chắc đủ.
+\end{itemize}
+
+\subsubsection{Dijkstra nhiều nguồn \& 3-Edge-Connected}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Voronoi ($O((V+E)\log V)$)}: Multi-source Dijkstra từ $A$ lấy \texttt{dist[x]}, nguồn \texttt{src[x]}. Cạnh biên $(u,v,w)$ (\texttt{src[u]!=src[v]}) cho đường đi $\text{dist}[u]+w+\text{dist}[v]$ (bảo toàn cặp gần nhất \& $\text{MST}(K_A)$). Có hướng: 2 lần Dijkstra (xuôi $G$, ngược $G^R$).
+    \item \textbf{Chia đôi tập nhị phân ($O((V+E)\log^2 V)$)}: Với từng bit $i<\lceil\log_2|A|\rceil$, chia $A$ theo bit $i$ ($0$ và $1$) rồi chạy Multi-source Dijkstra (có hướng chạy 2 chiều); mọi cặp $p\ne q\in A$ bị tách ít nhất 1 lần.
+    \item \textbf{3-Edge-Connected (DFS + XOR Hash 64-bit)}: Back-edge mang random $h(e)$; cạnh cây $e_t$ mang \texttt{val}=XOR back-edge phủ qua. Cầu: \texttt{val}=0; cặp cầu: cùng \texttt{val} (hoặc $=h(e_b)$). Tách 3-ECC: xóa cầu \& nhóm cạnh cây cùng \texttt{val} ($e_1..e_k$); nếu không trùng back-edge ($k\ge2$) thì DSU nối đầu trên $e_1$ với đầu dưới $e_k$.
+    \item \textbf{Clique \& Independent Set}: Max Independent Set trên $G$ $=$ Max Clique trên đồ thị bù $\overline{G}$ (Meet-in-Middle $O(N\cdot2^{N/2})$ cho $N\le40$). \textbf{Maximal Cliques}: Bron--Kerbosch có pivot ($R,P,X$, duyệt $v\in P\setminus N(u)$) trong $O(3^{N/3})$. \textbf{Mọi Clique (không trùng)}: định hướng $(\deg u,u)<(\deg v,v)$ ($\text{outdeg}\le\sqrt{2M}$), quay lui trên \texttt{out[u]} trong $O(N\cdot2^{\sqrt{2M}})$.
+    \item \textbf{Ear Decomposition \& ST-numbering}: Tách đồ thị thành 1 chu trình + dãy ear $s\to v_1\to\dots\to t$ ($s,t$ thuộc phần cũ, $v_i$ mới). Tồn tại iff 2-edge-connected / liên thông mạnh (có hướng); Open Ear ($s\ne t$ từ ear 2) iff 2-vertex-connected. \textbf{Cách xây $O(V+E)$ (Schmidt)}: DFS theo thứ tự trên xuống; mỗi back-edge $(u\to v)$ ($u$ tổ tiên $v$) leo ngược theo cha từ $v$ tới đỉnh đã thăm đầu tiên. \textbf{Ứng dụng}: Strong orientation (hướng xuôi từng ear); Ear DP ($O(N^2\cdot2^N)$: \texttt{dp[mask]} + \texttt{f[mask][u][t]} tìm đồ thị con liên thông mạnh/2-connected min-cost); ST-numbering ($G+(s,t)$ 2-vertex-connected $\implies$ mọi prefix \& suffix đều liên thông).
+\end{itemize}
+
+\subsubsection{Đồ thị đặc biệt: Tournament \& Chordal}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Tournament Graph} (định hướng $K_n$, mọi cặp có đúng 1 chiều):
+    \begin{itemize}
+        \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+        \item \textbf{Hamilton}: Mọi tournament đều có đường đi Hamilton (số lẻ; dựng $O(N\log N)$ bằng binary insertion/merge sort). Có chu trình Hamilton $\iff$ liên thông mạnh ($n\ge3$, \textbf{Camion}); khi đó mọi đỉnh nằm trên chu trình độ dài $k$ với mọi $3\le k\le n$ (\textbf{Moon}; có chu trình $\iff$ có $C_3$). Dựng chu trình $O(N^2)$ từ đường đi Hamilton bằng cách đóng chu trình lớn nhất chứa $v_1$ rồi chèn dần các đoạn còn lại.
+        \item \textbf{SCC \& Landau}: Nén SCC luôn ra thứ tự toàn phần $C_1\to\dots\to C_m$ (mọi đỉnh $C_p$ thắng mọi đỉnh $C_q$, $p<q$). Sắp tăng dần \texttt{outdeg}: $s_1\le\dots\le s_n$ hợp lệ $\iff \sum_{i=1}^k s_i\ge\binom{k}{2}$ ($\forall k<n$) và $\sum_{i=1}^n s_i=\binom{n}{2}$. Dấu bằng $\sum_{i=1}^k s_i=\binom{k}{2}$ xảy ra tại đúng ranh giới các SCC (tách SCC trong $O(N\log N)$ chỉ từ \texttt{outdeg}); liên thông mạnh $\iff$ dấu $>$ ngặt với mọi $k<n$.
+        \item \textbf{King, Tam giác \& Đảo đỉnh}: Đỉnh có \texttt{outdeg} lớn nhất luôn là \textbf{King} (đi tới mọi đỉnh khác $\le2$ bước; nếu không có đỉnh $\text{indeg}=0$ thì có $\ge3$ King). Số tam giác có hướng: $\#C_3=\binom{n}{3}-\sum_i\binom{\text{outdeg}(i)}{2}$. Liên thông mạnh ($n\ge4$) có $\ge2$ đỉnh xóa đi vẫn liên thông mạnh; mọi tournament $n\ge7$ biến thành liên thông mạnh bằng cách đảo cạnh kề với $\le1$ đỉnh.
+    \end{itemize}
+    \item \textbf{Chordal Graph} (mọi chu trình độ dài $\ge4$ đều có dây cung; gồm Tree, $K_n$, Interval, Split):
+    \begin{itemize}
+        \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+        \item \textbf{PEO \& MCS ($O(N+M)$)}: $G$ là chordal $\iff$ có thứ tự khử hoàn hảo (PEO) $v_1,\dots,v_n$ mà $N^+(v_i)=N(v_i)\cap\{v_{i+1},\dots,v_n\}$ là Clique. Tìm PEO ngược $v_n\to v_1$ bằng \textbf{MCS} (luôn chọn đỉnh chưa thăm có nhiều hàng xóm đã thăm nhất). Kiểm tra $O(N+M)$: với mỗi $v_i$, lấy $u\in N^+(v_i)$ sớm nhất sau $v_i$ và kiểm tra mọi $w\in N^+(v_i)\setminus\{u\}$ có kề $u$ không.
+        \item \textbf{Ứng dụng PEO ($O(N+M)$)}: Có tối đa $N$ maximal cliques dạng $\{v_i\}\cup N^+(v_i)\implies\omega(G)=\max_i(1+|N^+(v_i)|)$. Tô màu tối ưu ($\chi=\omega$): tham lam \texttt{mex} ngược $v_n\to v_1$. Max Independent Set ($\alpha$) \& Min Clique Cover: tham lam xuôi $v_1\to v_n$ (chọn $v_i$ chưa bị loại rồi loại $N^+(v_i)$).
+    \end{itemize}
+\end{itemize}
