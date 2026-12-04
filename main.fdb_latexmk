@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796362646.60153 "main.tex" "main.pdf" "main" 1796362657.49264 0
+["pdflatex"] 1796365159.87698 "main.tex" "main.pdf" "main" 1796365171.29426 0
   "/etc/texmf/web2c/texmf.cnf" 1787829648.77291 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm0800.tfm" 1136768653 3584 49064b465390a8e316a3c8417a050403 ""
@@ -206,11 +206,11 @@
   "Tree.tex" 1795538887.76066 217 77085b1546a93d58af754163432656cd ""
   "TreeAlgorithms.tex" 1795538887.76004 623 0ccc1be93f115a275d5e9a62c0436ff5 ""
   "TreeTheory.tex" 1795538887.75994 624 8f593ff5f0a18f8842c9646df060179d ""
-  "UtilityAlgorithms.tex" 1796326727.44374 5768 cf428f7f2168f5d220165539459a6549 ""
+  "UtilityAlgorithms.tex" 1796365129.25285 6284 497af46ab12a98a060fd908055d41c1a ""
   "logo_uit.png" 1787845462 317027 85a659d78fdfed85e44d3075e6e799cb ""
-  "main.aux" 1796362656.8941 36028 9468c372fafd8f76805e820c3b6922f7 "pdflatex"
+  "main.aux" 1796365170.72801 36028 22ad06a7ba0e70914a413a3d4007bfda "pdflatex"
   "main.tex" 1795898889.34769 2170 a93017116365732118977705d0e0f13d ""
-  "main.toc" 1796362656.9031 14675 5a20f06dbf1e8ec0981cf0a039179797 "pdflatex"
+  "main.toc" 1796365170.73801 14675 adf1224ab6d6d097a2228536ba6e4741 "pdflatex"
   "source/cpp/data_structure/arpa_trick.cpp" 1791456028.31171 1188 e1550a69546183fa0a606f4ff9390b81 ""
   "source/cpp/data_structure/binary_trie.cpp" 1791456224.10234 1520 35e28058cf743e006db0063399f940cd ""
   "source/cpp/data_structure/block_array_mo.cpp" 1791456028.31208 2091 300bef7edf1896703cd01eda86b0369f ""
@@ -310,7 +310,7 @@
   "source/cpp/utility/expression.cpp" 1792163974.52323 3059 d38c25604dd2595312087403f25b9b3a ""
   "source/cpp/utility/interactive.cpp" 1792163974.52431 2854 bf4efa5441e08b5e02d97cf706c621b1 ""
   "source/cpp/utility/johnson.cpp" 1792163974.52486 1027 dbba978230faca6150042060cadee250 ""
-  "source/pseudocode/compile_scripts.txt" 1796326295.12841 842 bcfba559298fd5db72557941d10b71ed ""
+  "source/pseudocode/compile_scripts.txt" 1796365076.44724 1045 3450e8d6c0df24cc94c04be74abc034c ""
   "source/pseudocode/fracturing_search.txt" 1791391890.64752 563 d4fa59b34f01374d07526fd5732fd572 ""
   "source/template/debug.cpp" 1796362615.90089 1930 87ee652c2c31159f191f3d34e495453b ""
   "source/template/multidimensional.cpp" 1787845454 418 61b27b5bce0fd7bcb8fe6508919388e6 ""

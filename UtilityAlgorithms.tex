@@ -35,8 +35,15 @@ Zeller (Sun=0..Sat=6): nếu $m<3$ thì $m+=12,y--$; $h=(d+\lfloor13(m+1)/5\rflo
     \item \textbf{Bitwise Disjoint Partitioning}: Mọi $p\ne q\in[0,n)$ khác nhau ở ít nhất 1 bit $i<\lceil\log_2 n\rceil$; chia $A_i=\{x\mid x_i=0\},B_i=\{x\mid x_i=1\}$ tách mọi cặp trong $O(\log n)$ bước.
     \item \textbf{LSA Trick (Logarithmic Subarray Aggregator)}: Với phép toán đơn điệu ($\gcd,\&,|$), cố định đầu phải $r$, dãy giá trị đoạn $[l,r]$ chỉ đổi $\le O(\log(\max A))$ lần. Duy trì danh sách \texttt{cur} gồm $\{val, l_{\min}\}$ (gộp phần tử kề cùng giá trị khi chuyển $r\to r+1$ với $a_r$): xử lý mọi đoạn con trong $O(N\log(\max A))$ không cần Sparse Table.
 \end{itemize}
-
-
+\begin{lstlisting}[language=C++]
+// PBDS ordered_set: DAT #include TRUOC #define int long long! (multiset: pair<T,int> uid++)
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace __gnu_pbds;
+template<class T> using oset = tree<T,null_type,less<T>,rb_tree_tag,tree_order_statistics_node_update>;
+// o.find_by_order(k) (k-th, 0-idx), o.order_of_key(x) (# < x)
+void print128(__int128 x){ if(x<0) cout<<'-', x=-x; if(x>9) print128(x/10); cout<<(char)('0'+x%10); }
+\end{lstlisting}
 
 \subsection{Chiến thuật thi đấu \& Checklist}
 \begin{itemize}

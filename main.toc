@@ -175,7 +175,7 @@
 \contentsline {subsubsection}{\numberline {8.2.4}Phân tích biểu thức (Expression Parsing)}{23}{}%
 \contentsline {subsubsection}{\numberline {8.2.5}Lập lịch Johnson}{23}{}%
 \contentsline {subsubsection}{\numberline {8.2.6}Lịch (Calendar) \& Josephus}{23}{}%
-\contentsline {subsubsection}{\numberline {8.2.7}Kỹ thuật interactive}{23}{}%
+\contentsline {subsubsection}{\numberline {8.2.7}Kỹ thuật interactive}{24}{}%
 \contentsline {subsubsection}{\numberline {8.2.8}Random, Bit Tricks, Bitset}{24}{}%
 \contentsline {subsubsection}{\numberline {8.2.9}Chiến thuật thi đấu \& Checklist}{24}{}%
 \contentsline {subsubsection}{\numberline {8.2.10}Fracturing Search ($k$-best)}{24}{}%

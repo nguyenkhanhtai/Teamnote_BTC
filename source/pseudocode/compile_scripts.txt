@@ -21,3 +21,6 @@ if errorlevel 1 exit /b 1
 # 15m checkpoint timer (Linux; stop: pkill -f "sleep 900")
 i=0; while sleep 900; do i=$((i+15)); notify-send -u critical "${i}p" "Check/Doi bai!"; done &
 # Fallback: zenity --warning --text="${i}p Check/Doi bai!" &
+# Linux: ulimit -s unlimited (chong tran stack DFS); timeout 2s ./sol < in > o1
+# Time+RAM: /usr/bin/time -f "%es %MKB" ./sol < in > /dev/null
+# Interactive: mkfifo f; ./sol < f | ./interactor > f; rm f

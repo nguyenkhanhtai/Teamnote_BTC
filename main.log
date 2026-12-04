@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.27)  4 DEC 2026 12:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.27)  4 DEC 2026 13:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1122,10 +1122,10 @@ LaTeX Font Warning: Size substitutions with differences
 
  ) 
 Here is how much of TeX's memory you used:
- 22466 strings out of 474222
- 422616 string characters out of 5748733
+ 22528 strings out of 474222
+ 423338 string characters out of 5748733
  4314975 words of memory out of 5000000
- 43942 multiletter control sequences out of 15000+600000
+ 44004 multiletter control sequences out of 15000+600000
  581878 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,13n,95p,870b,2212s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1146,7 +1146,7 @@ st/fonts/type1/vntex/vnr/vnbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/v
 ntex/vnr/vnr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr8.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti8.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (25 pages, 840682 bytes).
+Output written on main.pdf (25 pages, 841373 bytes).
 PDF statistics:
  186 PDF objects out of 1000 (max. 8388607)
  118 compressed objects within 2 object streams
